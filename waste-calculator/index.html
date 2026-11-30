@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://lakehq.goatcounter.com; font-src 'self'; connect-src https://lakehq.goatcounter.com; form-action 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at https://us-assets.i.posthog.com https://us.i.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://lakehq.goatcounter.com https://us-assets.i.posthog.com https://us.i.posthog.com; font-src 'self'; connect-src https://lakehq.goatcounter.com https://us.i.posthog.com https://us-assets.i.posthog.com; worker-src 'self' blob:; form-action 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Claude Code Waste Calculator · Lake</title>
-<meta name="description" content="Free, in-browser Claude Code waste calculator. Paste your ccusage JSON and see spend by model, your most expensive sessions, estimated waste, and how much ran with no approved plan. Nothing leaves your browser.">
+<meta name="description" content="Free, in-browser Claude Code waste calculator. Paste your ccusage JSON and see spend by model, your most expensive sessions, estimated waste, and how much ran with no approved plan. Your usage data never leaves this page.">
 <meta property="og:title" content="Claude Code Waste Calculator · Lake">
 <meta property="og:description" content="Paste your ccusage JSON. See where Claude Code money went and how much ran with no approved plan. Runs entirely in your browser.">
 <meta property="og:type" content="website">
@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="/assets/site.css">
 <script data-goatcounter="https://lakehq.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="/assets/site.js" defer></script>
+<script src="/assets/ph.js" defer></script>
 <script src="/waste-calculator/wc.js" defer></script>
 <link rel="stylesheet" href="/waste-calculator/wc.css">
 </head>
@@ -59,7 +60,7 @@
   <p class="section-index">Free · runs in your browser</p>
   <h1>Claude Code waste calculator</h1>
   <p class="doc-lede">Paste your <a href="https://github.com/ryoppippi/ccusage">ccusage</a> JSON and see where the money went: spend by model, your most expensive sessions, an estimate of what was avoidable, and how much of it ran with no approved plan.</p>
-  <p class="wc-privacy"><svg class="i"><use href="#check"/></svg><span><b>Your data never leaves this page.</b> Parsing and every calculation happen in your browser. There is no upload and nothing is stored. The page's Content-Security-Policy only allows one outgoing connection, to our privacy-friendly page-view counter (GoatCounter), which receives the page address and your screen width, and nothing you paste. You can verify it in your browser's network tab.</span></p>
+  <p class="wc-privacy"><svg class="i"><use href="#check"/></svg><span><b>Your usage data never leaves this page.</b> Parsing and every calculation happen in your browser. There is no upload, and nothing you paste is stored or sent. The page's Content-Security-Policy only allows outgoing connections to our page-view tools, GoatCounter and PostHog, which receive the page address, screen width and button clicks, and nothing you paste. Session recording is off on this page. You can verify it in your browser's network tab.</span></p>
 
   <section class="wc-input" aria-labelledby="wc-in-h">
     <h2 id="wc-in-h">1. Get your export</h2>
