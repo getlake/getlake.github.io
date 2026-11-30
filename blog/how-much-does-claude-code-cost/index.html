@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How much does Claude Code cost? · Lake</title>
+<meta name="description" content="Official Claude Code cost averages, Pro and Max versus API billing, Opus versus Sonnet list prices, and how to measure your own usage. The spend you can prevent is the unreviewed run.">
+<meta name="theme-color" content="#0e7c7b">
+<meta property="og:title" content="How much does Claude Code cost? · Lake">
+<meta property="og:description" content="Official Claude Code cost averages, Pro and Max versus API billing, Opus versus Sonnet list prices, and how to measure your own usage. The spend you can prevent is the unreviewed run.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://getlake.dev/blog/how-much-does-claude-code-cost/">
+<meta property="og:site_name" content="Lake">
+<meta property="og:image" content="https://getlake.dev/assets/og-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How much does Claude Code cost? · Lake">
+<meta name="twitter:description" content="Official Claude Code cost averages, Pro and Max versus API billing, Opus versus Sonnet list prices, and how to measure your own usage. The spend you can prevent is the unreviewed run.">
+<meta name="twitter:image" content="https://getlake.dev/assets/og-home.png">
+<link rel="canonical" href="https://getlake.dev/blog/how-much-does-claude-code-cost/">
+<link rel="icon" href="/assets/logo-mark.svg">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script data-goatcounter="https://lakehq.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="/assets/site.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"How much does Claude Code cost?","description":"Official Claude Code cost averages, Pro and Max versus API billing, Opus versus Sonnet list prices, and how to measure your own usage. The spend you can prevent is the unreviewed run.","datePublished":"2026-11-30","dateModified":"2026-11-30","url":"https://getlake.dev/blog/how-much-does-claude-code-cost/","mainEntityOfPage":"https://getlake.dev/blog/how-much-does-claude-code-cost/","author":{"@type":"Organization","name":"Lake","url":"https://getlake.dev/"},"publisher":{"@type":"Organization","name":"Lake","url":"https://getlake.dev/","logo":{"@type":"ImageObject","url":"https://getlake.dev/assets/logo-mark.svg"}},"image":"https://getlake.dev/assets/og-home.png"}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 5v14m-6-6 6 6 6-6"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h9"/></symbol>
+  <symbol id="github" viewBox="0 0 24 24"><path d="M9 19c-4 1.3-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.8 3.3 5.8 3.6 5.8 3.6a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.4 10c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
+  <symbol id="open" viewBox="0 0 24 24"><path d="M8 7 3 12l5 5m8-10 5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/></symbol>
+  <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5m1-11a3 3 0 0 1 0 6m2 5c0-2-1-3.5-2.5-4.3"/></symbol>
+  <symbol id="wave" viewBox="0 0 24 24"><path d="M2 9c3-3 5-3 8 0s5 3 8 0 3-2 4-2M2 15c3-3 5-3 8 0s5 3 8 0 3-2 4-2"/></symbol>
+  <symbol id="ticket" viewBox="0 0 24 24"><path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4V7Z"/><path d="m9.5 12 1.8 1.8 3.4-3.6"/></symbol>
+  <symbol id="loop" viewBox="0 0 24 24"><path d="M17 3l3 3-3 3M4 11V9a3 3 0 0 1 3-3h13M7 21l-3-3 3-3m13-2v2a3 3 0 0 1-3 3H4"/></symbol>
+  <symbol id="scale" viewBox="0 0 24 24"><path d="M12 4v16M6 20h12M5 8h14M5 8l-3 6a3 3 0 0 0 6 0L5 8Zm14 0-3 6a3 3 0 0 0 6 0l-3-6Z"/></symbol>
+  <symbol id="coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.6 2.5 2 2.5.9 2.5 2-1.1 2-2.5 2c-1.1 0-2.1-.5-2.6-1.5M12 6.5V8m0 8v1.5"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><rect x="7" y="5" width="3" height="14" rx="1"/><rect x="14" y="5" width="3" height="14" rx="1"/></symbol>
+  <symbol id="doc" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5m-5 4h5"/></symbol>
+</svg>
+<header class="nav container">
+  <a class="wordmark" href="/" aria-label="Lake home"><img src="/assets/logo-mark.svg" alt="" width="32" height="32"><span>Lake<span class="dot">.</span></span></a>
+  <nav aria-label="Main">
+    <a href="/#how">How it works</a>
+    <a href="/platform/">Platform</a>
+    <a href="/blog/">Blog</a>
+    <a href="/pricing/" class="keep">Pricing</a>
+    <a class="button compact ghost" href="https://github.com/getlake/lake" aria-label="Lake on GitHub"><svg class="i"><use href="#github"/></svg><span class="gh-label">GitHub</span></a>
+  </nav>
+</header>
+<main id="main">
+<article class="container doc">
+  <p class="section-index"><a href="/blog/">Blog</a> · 30 November 2026</p>
+  <h1>How much does Claude Code cost?</h1>
+  <p class="doc-lede">There is no single daily price. You pay either through a Claude subscription or per token on the API. Official averages are a starting point. Your own logs are the only number that matters. The spend you can actually prevent is the run that started with no approved plan.</p>
+  <p class="doc-meta">Prices and plan details below are as of 30 November 2026, from Anthropic's public documentation. They can change.</p>
+
+  <section aria-labelledby="p4-avg">
+    <h2 id="p4-avg">What Anthropic publishes</h2>
+    <p>Claude Code itself is included in paid Claude plans. You pay for usage. Anthropic's <a href="https://code.claude.com/docs/en/costs">cost documentation</a> says that, across enterprise deployments, the average is around $13 per developer per active day and $150 to $250 per developer per month, with costs remaining below $30 per active day for 90% of users. Anthropic's advice is to start with a small pilot and measure, rather than treat those figures as your quote.</p>
+  </section>
+
+  <section aria-labelledby="p4-bill">
+    <h2 id="p4-bill">Two ways you are billed</h2>
+    <p>How you signed in decides how usage is metered, as explained in the <a href="https://support.claude.com/en/articles/14552983-models-usage-and-limits-in-claude-code">Claude Help Center</a> and the cost docs.</p>
+    <ul>
+      <li><b>A Claude subscription</b> (Pro, Max, Ultra, Team, or Enterprise). Usage is included in the plan, with a limit that resets on a rolling window. Claude Code shares that pool with chat and the rest of the product. When you run out, you hit a limit, not a surprise per-token invoice.</li>
+      <li><b>An API key</b> (Claude Console, Bedrock, Vertex, or Microsoft Foundry). You are billed per token to that account. There is no hard stop unless you set one.</li>
+    </ul>
+    <p>On the individual plans, <a href="https://claude.com/pricing">Claude's pricing page</a> lists Pro at $20 per month, or $17 per month if you pay $200 annually up front; Max at $100 per month, with 5 times Pro usage every 5 hours and every week, plus $100 a month in API credits "to build on the Claude Platform"; and Ultra at $200 per month, with 10 times Pro weekly usage and $200 in API credits. Prices do not include tax, and they can change. The API credits are a separate line from the subscription usage pool. Do not subtract them from a Claude Code comparison unless you will actually use them for API work.</p>
+    <p>Important: the Session block in <code>/usage</code> shows API-equivalent token cost. Anthropic says that figure is intended for API users and is not relevant for billing on Pro, Max, and Ultra. Subscribers should read the plan usage bars on the same screen. The figure is still useful as a measure of how heavy a run was.</p>
+    <p>A rough break-even test against Max's $100 subscription: if your comparable API usage would cost less than $100 a month, Max does not win on usage cost alone. If it would cost more and it fits inside Max's limits, Max can cost less. If you hit the limits and buy more usage, compare the subscription plus that spend with the API bill. Use your own logs for this, not the enterprise average.</p>
+  </section>
+
+  <section aria-labelledby="p4-models">
+    <h2 id="p4-models">Opus versus Sonnet, at list price</h2>
+    <p>If you pay the API, model choice is a direct line on the bill. These are list prices from Anthropic's <a href="https://platform.claude.com/docs/en/about-claude/pricing">API pricing page</a>, in USD per million tokens:</p>
+    <table>
+      <thead><tr><th>Model</th><th>Input</th><th>Output</th><th>Cache read</th><th>5-minute cache write</th></tr></thead>
+      <tbody>
+        <tr><td>Claude Opus 5.5</td><td>$4</td><td>$20</td><td>$0.20</td><td>$5</td></tr>
+        <tr><td>Claude Sonnet 5.5</td><td>$2</td><td>$10</td><td>$0.10</td><td>$2.50</td></tr>
+        <tr><td>Claude Haiku 5.5 (prompts up to 100k tokens)</td><td>$0.10</td><td>$0.50</td><td>$0.01</td><td>$0.125</td></tr>
+      </tbody>
+    </table>
+    <p>At those list prices, Opus 5.5 is twice Sonnet 5.5 on both input and output. Anthropic's cost guide says Sonnet handles most coding tasks well, and to reserve Opus for complex architectural decisions or multi-step reasoning. Switch with <code>/model</code>, or set a default in <code>/config</code>. For simple subagent tasks, you can specify a cheaper model in the subagent configuration.</p>
+    <p>Thinking tokens are billed as output. On Opus 5.5, Sonnet 5.5, Haiku 5.5 and the Fable models, extended thinking cannot be turned off, though you can lower effort with <code>/effort</code> or in <code>/model</code>.</p>
+  </section>
+
+  <section aria-labelledby="p4-measure">
+    <h2 id="p4-measure">Measure your own usage</h2>
+    <p>In a session, run <code>/usage</code>. On a Team or Enterprise plan, admins can set spend limits at the organization, group, or member level in the claude.ai admin console, and can turn on usage credits so members can continue past the seat allowance up to that cap. On the API, workspace spend limits live in the Claude Console. For a single local session, <code>--max-budget-usd</code> is a cap on the estimated list-price figure.</p>
+    <p>To see history on your machine, use <a href="https://ccusage.com/guide/session-reports">ccusage</a>, which reads local Claude Code logs (by default under <code>~/.config/claude/projects/</code> and <code>~/.claude/projects/</code>):</p>
+    <pre><code>npx ccusage@latest claude session --json --breakdown
+npx ccusage@latest claude daily --json</code></pre>
+    <p>Add <code>--since YYYYMMDD</code> to limit the period. The JSON includes models, token counts, costs and session identifiers. Project names appear in the output, so rename them first if they are sensitive. Claude Code can retain logs for only 30 days by default; older history needs a longer <code>cleanupPeriodDays</code> in settings. If you use a subscription, ccusage costs are API-equivalent prices, not what you were billed.</p>
+  </section>
+
+  <section aria-labelledby="p4-prevent">
+    <h2 id="p4-prevent">The spend you can prevent</h2>
+    <p>Tracking explains the bill. It does not stop the next wrong run. The cheaper place to change course is the plan, before the agent builds. That is the argument in <a href="/blog/review-the-plan-before-the-code/">Review the plan before the code</a>.</p>
+    <p><a href="/lake-gate/">Gate</a> holds each agent's plan in the pull request until a teammate approves that exact version. Meter, in the same install, prices the steps and puts a cap on the run.</p>
+    <pre><code>npm i -D lake-gate &amp;&amp; npx lake-gate init --cap 5</code></pre>
+    <p>Gate is free for up to 3 users and 20 plan reviews per calendar month per repo. Meter is free forever. Team is $15 per user per month, with a 14-day trial at install. Paid checkout is not open yet.</p>
+  </section>
+
+  <section class="blog-cta" aria-labelledby="p4-cta">
+    <h2 id="p4-cta">Approve the plan before the tokens are spent</h2>
+    <p>Use Gate when you want the next run to wait for a teammate, not only a report on the last one.</p>
+    <p class="cta-row"><a class="button" href="/lake-gate/">About Gate <svg class="i"><use href="#arrow"/></svg></a> <a class="text-link" href="/lake-gate/app/#/demo">Try the live demo <svg class="i"><use href="#up"/></svg></a></p>
+    <p style="margin-top:14px">To break down a past ccusage export, use the <a href="/waste-calculator/">free waste calculator</a>. It runs in your browser and uploads nothing you paste.</p>
+  </section>
+
+  <section class="sources" aria-labelledby="p4-src">
+    <h2 id="p4-src">Sources</h2>
+    <ul>
+      <li><a href="https://code.claude.com/docs/en/costs">Anthropic, Manage costs effectively</a>: enterprise averages, <code>/usage</code>, team spend limits, and model-selection guidance.</li>
+      <li><a href="https://claude.com/pricing">Claude plans and pricing</a>: Pro, Max, and Ultra prices and allowances, as of 30 November 2026.</li>
+      <li><a href="https://platform.claude.com/docs/en/about-claude/pricing">Anthropic API pricing</a>: per-million-token list prices, including cache rates.</li>
+      <li><a href="https://support.claude.com/en/articles/14552983-models-usage-and-limits-in-claude-code">Models, usage, and limits in Claude Code</a>: how subscription sign-in differs from an API key.</li>
+      <li><a href="https://ccusage.com/guide/session-reports">ccusage session reports</a>: how to export session JSON from local logs.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="p4-related">
+    <h2 id="p4-related">Related</h2>
+    <ul>
+      <li><a href="/blog/review-the-plan-before-the-code/">Review the plan before the code</a></li>
+      <li><a href="/blog/reviewing-ai-agent-plans/">How to review an AI agent's plan</a></li>
+      <li><a href="/blog/approving-agent-plans-in-pull-requests/">Approve agent plans in the pull request</a></li>
+    </ul>
+  </section>
+</article>
+
+</main>
+<footer class="footer container">
+  <a class="wordmark small" href="/" aria-label="Lake home"><img src="/assets/logo-mark.svg" alt="" width="24" height="24"><span>Lake<span class="dot">.</span></span></a>
+  <span>© 2026 Lake · <a href="/license/">Lake License</a></span>
+  <span class="grow"></span>
+  <nav class="foot-links" aria-label="Footer"><a href="/blog/">Blog</a><a href="/platform/">Platform</a><a href="/lake-gate/">Gate</a><a href="/lake-meter/">Meter</a><a href="https://github.com/getlake/lake">GitHub</a></nav>
+  <nav class="foot-links" aria-label="Legal"><a href="/pricing/">Pricing</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/refund/">Refunds</a><a href="/contact/">Contact</a></nav>
+</footer>
+</body>
+</html>

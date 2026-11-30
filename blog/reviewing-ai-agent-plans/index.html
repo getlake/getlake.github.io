@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to review an AI agent's plan · Lake</title>
+<meta name="description" content="A practical checklist for reviewing Claude Code plan mode output: the problem, the approach, the scope, the model, and what to do before you approve.">
+<meta name="theme-color" content="#0e7c7b">
+<meta property="og:title" content="How to review an AI agent's plan · Lake">
+<meta property="og:description" content="A practical checklist for reviewing Claude Code plan mode output: the problem, the approach, the scope, the model, and what to do before you approve.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://getlake.dev/blog/reviewing-ai-agent-plans/">
+<meta property="og:site_name" content="Lake">
+<meta property="og:image" content="https://getlake.dev/assets/og-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to review an AI agent's plan · Lake">
+<meta name="twitter:description" content="A practical checklist for reviewing Claude Code plan mode output: the problem, the approach, the scope, the model, and what to do before you approve.">
+<meta name="twitter:image" content="https://getlake.dev/assets/og-home.png">
+<link rel="canonical" href="https://getlake.dev/blog/reviewing-ai-agent-plans/">
+<link rel="icon" href="/assets/logo-mark.svg">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script data-goatcounter="https://lakehq.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="/assets/site.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to review an AI agent's plan","description":"A practical checklist for reviewing Claude Code plan mode output: the problem, the approach, the scope, the model, and what to do before you approve.","datePublished":"2026-11-30","dateModified":"2026-11-30","url":"https://getlake.dev/blog/reviewing-ai-agent-plans/","mainEntityOfPage":"https://getlake.dev/blog/reviewing-ai-agent-plans/","author":{"@type":"Organization","name":"Lake","url":"https://getlake.dev/"},"publisher":{"@type":"Organization","name":"Lake","url":"https://getlake.dev/","logo":{"@type":"ImageObject","url":"https://getlake.dev/assets/logo-mark.svg"}},"image":"https://getlake.dev/assets/og-home.png"}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 5v14m-6-6 6 6 6-6"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h9"/></symbol>
+  <symbol id="github" viewBox="0 0 24 24"><path d="M9 19c-4 1.3-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.8 3.3 5.8 3.6 5.8 3.6a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.4 10c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
+  <symbol id="open" viewBox="0 0 24 24"><path d="M8 7 3 12l5 5m8-10 5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/></symbol>
+  <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5m1-11a3 3 0 0 1 0 6m2 5c0-2-1-3.5-2.5-4.3"/></symbol>
+  <symbol id="wave" viewBox="0 0 24 24"><path d="M2 9c3-3 5-3 8 0s5 3 8 0 3-2 4-2M2 15c3-3 5-3 8 0s5 3 8 0 3-2 4-2"/></symbol>
+  <symbol id="ticket" viewBox="0 0 24 24"><path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4V7Z"/><path d="m9.5 12 1.8 1.8 3.4-3.6"/></symbol>
+  <symbol id="loop" viewBox="0 0 24 24"><path d="M17 3l3 3-3 3M4 11V9a3 3 0 0 1 3-3h13M7 21l-3-3 3-3m13-2v2a3 3 0 0 1-3 3H4"/></symbol>
+  <symbol id="scale" viewBox="0 0 24 24"><path d="M12 4v16M6 20h12M5 8h14M5 8l-3 6a3 3 0 0 0 6 0L5 8Zm14 0-3 6a3 3 0 0 0 6 0l-3-6Z"/></symbol>
+  <symbol id="coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.6 2.5 2 2.5.9 2.5 2-1.1 2-2.5 2c-1.1 0-2.1-.5-2.6-1.5M12 6.5V8m0 8v1.5"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><rect x="7" y="5" width="3" height="14" rx="1"/><rect x="14" y="5" width="3" height="14" rx="1"/></symbol>
+  <symbol id="doc" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5m-5 4h5"/></symbol>
+</svg>
+<header class="nav container">
+  <a class="wordmark" href="/" aria-label="Lake home"><img src="/assets/logo-mark.svg" alt="" width="32" height="32"><span>Lake<span class="dot">.</span></span></a>
+  <nav aria-label="Main">
+    <a href="/#how">How it works</a>
+    <a href="/platform/">Platform</a>
+    <a href="/blog/">Blog</a>
+    <a href="/pricing/" class="keep">Pricing</a>
+    <a class="button compact ghost" href="https://github.com/getlake/lake" aria-label="Lake on GitHub"><svg class="i"><use href="#github"/></svg><span class="gh-label">GitHub</span></a>
+  </nav>
+</header>
+<main id="main">
+<article class="container doc">
+  <p class="section-index"><a href="/blog/">Blog</a> · 30 November 2026</p>
+  <h1>How to review an AI agent's plan</h1>
+  <p class="doc-lede">Plan mode is only useful if someone actually reads the plan. This is a checklist for that review: what to look at, how to do it in Claude Code, and how to get a second person involved before the agent starts editing.</p>
+
+  <section aria-labelledby="p2-enter">
+    <h2 id="p2-enter">1. Make it write a plan first</h2>
+    <p>In Claude Code, enter <a href="https://code.claude.com/docs/en/permission-modes">plan mode</a> before a change that could go the wrong way:</p>
+    <ul>
+      <li>Press <code>Shift+Tab</code> until you are in plan mode, or</li>
+      <li>Prefix the prompt with <code>/plan</code>, for example <code>/plan add webhook retries</code>, or</li>
+      <li>Start the session with <code>claude --permission-mode plan</code>.</li>
+    </ul>
+    <p>Claude can read the repo and explore, but it does not edit your source until you approve the plan. When the plan is ready, you get a prompt. "No, keep planning" is the right answer until the plan is something you would actually want built. Do not press <code>Shift+Tab</code> at that prompt: that approves the plan.</p>
+    <p>For a team, one person approving in a terminal is not enough. The plan still needs to be reviewed where comments and history already live. That is the <a href="/blog/approving-agent-plans-in-pull-requests/">pull request</a>.</p>
+  </section>
+
+  <section aria-labelledby="p2-check">
+    <h2 id="p2-check">2. Read the plan as if you will own the diff</h2>
+    <p>A useful review asks five questions. If any one fails, send the plan back.</p>
+    <ol>
+      <li><b>Is this the right problem?</b> Restate the ticket in one sentence. If the plan solves a different one, stop. A misread ticket is the cheapest mistake to catch, and the most expensive to catch in a PR.</li>
+      <li><b>Is this the right approach?</b> Should it reuse what is already in the repo? Is there a migration, a public API change, or a data rewrite that should not be in this pass? Push back on order: the risky step should be explicit, not hidden in "and then clean up."</li>
+      <li><b>Is the scope closed?</b> Out-of-scope findings belong on a follow-up list, not in this plan. If the plan grew while the agent explored, cut it back to the original goal before you approve. Approving an open-ended plan is how a one-line fix becomes a rewrite.</li>
+      <li><b>Is each step on the right model?</b> Sonnet handles most coding work. Reserve Opus for hard architectural decisions or multi-step reasoning, as Anthropic recommends in its <a href="https://code.claude.com/docs/en/costs">cost guide</a>. A typo in a README does not need the most expensive model in the session.</li>
+      <li><b>What happens if a step fails or runs long?</b> If you cannot name a cap, or a point at which the run should stop and ask, the plan is not ready.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="p2-comment">
+    <h2 id="p2-comment">3. Comment on exact lines, then approve a version</h2>
+    <p>Vague feedback ("be careful with the migration") is easy for an agent to nod at and ignore. Line comments on the plan are harder to dodge: change this step, drop that one, use this model, do not touch this directory.</p>
+    <p>When the plan is right, approve that exact text. If the agent later edits the plan, the old approval should not apply. That is the difference between a chat "yes" and a review.</p>
+  </section>
+
+  <section aria-labelledby="p2-today">
+    <h2 id="p2-today">4. What this looks like in a repo today</h2>
+    <p><a href="/lake-gate/">Lake Gate</a> puts the plan in the pull request, lets a teammate or a manager review it in rounds, and binds the approval to that exact plan version. A <code>lake/plan-approval</code> check stays red until the current plan is approved, so unapproved work cannot merge.</p>
+    <pre><code>npm i -D lake-gate &amp;&amp; npx lake-gate init --cap 5</code></pre>
+    <p>Working solo? Add <code>--try</code>. Gate is free for up to 3 users and 20 plan reviews per calendar month per repo. Meter, the cost-control capability in the same install, is free forever. Team is $15 per user per month, with a 14-day trial at install. Paid checkout is not open yet.</p>
+  </section>
+
+  <section class="blog-cta" aria-labelledby="p2-cta">
+    <h2 id="p2-cta">Hold the plan until a teammate approves it</h2>
+    <p>The checklist above works in a local session. Gate is how a team enforces it in the pull request.</p>
+    <p class="cta-row"><a class="button" href="/lake-gate/">About Gate <svg class="i"><use href="#arrow"/></svg></a> <a class="text-link" href="/lake-gate/app/#/demo">Try the live demo <svg class="i"><use href="#up"/></svg></a></p>
+    <p style="margin-top:14px">To see what unreviewed Claude Code runs have already cost, paste a ccusage export into the <a href="/waste-calculator/">free waste calculator</a>. It runs in your browser.</p>
+  </section>
+
+  <section aria-labelledby="p2-related">
+    <h2 id="p2-related">Related</h2>
+    <ul>
+      <li><a href="/blog/review-the-plan-before-the-code/">Review the plan before the code</a></li>
+      <li><a href="/blog/approving-agent-plans-in-pull-requests/">Approve agent plans in the pull request</a></li>
+      <li><a href="/blog/how-much-does-claude-code-cost/">How much does Claude Code cost?</a></li>
+    </ul>
+  </section>
+</article>
+
+</main>
+<footer class="footer container">
+  <a class="wordmark small" href="/" aria-label="Lake home"><img src="/assets/logo-mark.svg" alt="" width="24" height="24"><span>Lake<span class="dot">.</span></span></a>
+  <span>© 2026 Lake · <a href="/license/">Lake License</a></span>
+  <span class="grow"></span>
+  <nav class="foot-links" aria-label="Footer"><a href="/blog/">Blog</a><a href="/platform/">Platform</a><a href="/lake-gate/">Gate</a><a href="/lake-meter/">Meter</a><a href="https://github.com/getlake/lake">GitHub</a></nav>
+  <nav class="foot-links" aria-label="Legal"><a href="/pricing/">Pricing</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/refund/">Refunds</a><a href="/contact/">Contact</a></nav>
+</footer>
+</body>
+</html>

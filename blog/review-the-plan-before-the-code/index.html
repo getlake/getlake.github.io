@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Review the plan before the code · Lake</title>
+<meta name="description" content="Catch the wrong approach in an agent's plan, not in the pull request. A shift-left method for teams running Claude Code and other coding agents.">
+<meta name="theme-color" content="#0e7c7b">
+<meta property="og:title" content="Review the plan before the code · Lake">
+<meta property="og:description" content="Catch the wrong approach in an agent's plan, not in the pull request. A shift-left method for teams running Claude Code and other coding agents.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://getlake.dev/blog/review-the-plan-before-the-code/">
+<meta property="og:site_name" content="Lake">
+<meta property="og:image" content="https://getlake.dev/assets/og-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Review the plan before the code · Lake">
+<meta name="twitter:description" content="Catch the wrong approach in an agent's plan, not in the pull request. A shift-left method for teams running Claude Code and other coding agents.">
+<meta name="twitter:image" content="https://getlake.dev/assets/og-home.png">
+<link rel="canonical" href="https://getlake.dev/blog/review-the-plan-before-the-code/">
+<link rel="icon" href="/assets/logo-mark.svg">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script data-goatcounter="https://lakehq.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="/assets/site.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"Review the plan before the code","description":"Catch the wrong approach in an agent's plan, not in the pull request. A shift-left method for teams running Claude Code and other coding agents.","datePublished":"2026-11-30","dateModified":"2026-11-30","url":"https://getlake.dev/blog/review-the-plan-before-the-code/","mainEntityOfPage":"https://getlake.dev/blog/review-the-plan-before-the-code/","author":{"@type":"Organization","name":"Lake","url":"https://getlake.dev/"},"publisher":{"@type":"Organization","name":"Lake","url":"https://getlake.dev/","logo":{"@type":"ImageObject","url":"https://getlake.dev/assets/logo-mark.svg"}},"image":"https://getlake.dev/assets/og-home.png"}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 5v14m-6-6 6 6 6-6"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h9"/></symbol>
+  <symbol id="github" viewBox="0 0 24 24"><path d="M9 19c-4 1.3-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.8 3.3 5.8 3.6 5.8 3.6a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.4 10c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
+  <symbol id="open" viewBox="0 0 24 24"><path d="M8 7 3 12l5 5m8-10 5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/></symbol>
+  <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5m1-11a3 3 0 0 1 0 6m2 5c0-2-1-3.5-2.5-4.3"/></symbol>
+  <symbol id="wave" viewBox="0 0 24 24"><path d="M2 9c3-3 5-3 8 0s5 3 8 0 3-2 4-2M2 15c3-3 5-3 8 0s5 3 8 0 3-2 4-2"/></symbol>
+  <symbol id="ticket" viewBox="0 0 24 24"><path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4V7Z"/><path d="m9.5 12 1.8 1.8 3.4-3.6"/></symbol>
+  <symbol id="loop" viewBox="0 0 24 24"><path d="M17 3l3 3-3 3M4 11V9a3 3 0 0 1 3-3h13M7 21l-3-3 3-3m13-2v2a3 3 0 0 1-3 3H4"/></symbol>
+  <symbol id="scale" viewBox="0 0 24 24"><path d="M12 4v16M6 20h12M5 8h14M5 8l-3 6a3 3 0 0 0 6 0L5 8Zm14 0-3 6a3 3 0 0 0 6 0l-3-6Z"/></symbol>
+  <symbol id="coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.6 2.5 2 2.5.9 2.5 2-1.1 2-2.5 2c-1.1 0-2.1-.5-2.6-1.5M12 6.5V8m0 8v1.5"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><rect x="7" y="5" width="3" height="14" rx="1"/><rect x="14" y="5" width="3" height="14" rx="1"/></symbol>
+  <symbol id="doc" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5m-5 4h5"/></symbol>
+</svg>
+<header class="nav container">
+  <a class="wordmark" href="/" aria-label="Lake home"><img src="/assets/logo-mark.svg" alt="" width="32" height="32"><span>Lake<span class="dot">.</span></span></a>
+  <nav aria-label="Main">
+    <a href="/#how">How it works</a>
+    <a href="/platform/">Platform</a>
+    <a href="/blog/">Blog</a>
+    <a href="/pricing/" class="keep">Pricing</a>
+    <a class="button compact ghost" href="https://github.com/getlake/lake" aria-label="Lake on GitHub"><svg class="i"><use href="#github"/></svg><span class="gh-label">GitHub</span></a>
+  </nav>
+</header>
+<main id="main">
+<article class="container doc">
+  <p class="section-index"><a href="/blog/">Blog</a> · 30 November 2026</p>
+  <h1>Review the plan before the code</h1>
+  <p class="doc-lede">Coding agents made it cheap to start writing. They did not make it cheap to say yes. Teams are still reviewing a diff after the tokens are spent. The useful response is a method, not a panic: review the plan, before the code.</p>
+
+  <section aria-labelledby="p1-why">
+    <h2 id="p1-why">The expensive kind of wrong</h2>
+    <p>By the time a pull request is ready, the agent has spent the tokens and you have spent the hours. Changing course in a plan costs a sentence. Changing it in a diff costs a rewrite.</p>
+    <p>The <a href="https://survey.stackoverflow.co/2025/ai">2025 Stack Overflow Developer Survey</a> is a clear official snapshot of that mood. 84% of respondents use or plan to use AI tools, up from 76%, and 51% of professional developers use them daily. Favorable sentiment fell from more than 70% in 2023 and 2024 to 60%.</p>
+    <p>Trust is worse. More developers actively distrust the accuracy of AI tools (46%) than trust it (33%). Only 3% highly trust the output. Experienced developers are the most cautious: 2.6% highly trust, 20% highly distrust. Asked why they would still want a person in the loop, 75% said "when I don't trust AI's answers."</p>
+    <p>The frustration under those numbers has a name. 66% of developers are dealing with "AI solutions that are almost right, but not quite," and 45% say debugging AI-generated code is more time-consuming. "Almost right" is the expensive kind of wrong: it passes a glance, burns a run, and then burns a review.</p>
+  </section>
+
+  <section aria-labelledby="p1-money">
+    <h2 id="p1-money">The bill is already in motion</h2>
+    <p>This is not only a quality problem. Anthropic's <a href="https://code.claude.com/docs/en/costs">Claude Code cost documentation</a> puts the average, across enterprise deployments, at around $13 per developer per active day and $150 to $250 per developer per month, with costs remaining below $30 per active day for 90% of users. Those are Anthropic's published figures, not a Lake measurement. Your team will differ. The point is that the money moves while the approach is still unreviewed.</p>
+    <p>On a Pro, Max or Ultra plan the dollar figure in <code>/usage</code> is an API-equivalent estimate, not your bill. The waste is still real: a wrong approach uses up the usage window, and then someone has to unwind the diff.</p>
+  </section>
+
+  <section aria-labelledby="p1-method">
+    <h2 id="p1-method">The method</h2>
+    <p>The method is shift-left. Code review stays. It just stops being the first time a human looks at the approach.</p>
+    <ol>
+      <li>Review the plan before you let the agent build.</li>
+      <li>See a recommended model and an estimated dollar range for every step, before you approve.</li>
+      <li>Put a per-run cap on the run that stops and asks.</li>
+    </ol>
+    <p>Claude Code already has the first half of step 1. In <a href="https://code.claude.com/docs/en/permission-modes">plan mode</a> (<code>Shift+Tab</code>, or prefix a prompt with <code>/plan</code>, or start with <code>claude --permission-mode plan</code>), Claude researches and writes a plan but does not edit your source until you approve it. That is the right habit for one person in one session.</p>
+    <p>The gap is everything after that. A "yes" in a chat is easy to drift past. The plan is not in the pull request, a teammate cannot comment on exact lines, and if the agent later changes the approach there is no exact version that the approval was bound to. For a team, the plan has to live where review already lives: in the PR.</p>
+  </section>
+
+  <section aria-labelledby="p1-gate">
+    <h2 id="p1-gate">What Lake puts in front of the agent</h2>
+    <p><a href="/lake-gate/">Gate</a> is Lake's plan-approval capability. Plans live in the pull request as versioned files. A teammate or a manager reviews in rounds, comments on exact lines, and approves a specific plan version. Edit one word and the approval no longer applies. A PR check stays red until the current plan is approved, so unapproved work cannot merge.</p>
+    <p>Meter, in the same install, puts a recommended model and a dollar range on every step, and a run cap that stops and asks. This is a method you can install, not a case study. We are not claiming a savings figure for your team.</p>
+    <p>Plan approval (Gate) is free for up to 3 users and 20 plan reviews per calendar month per repo. Cost control (Meter) is free forever. Team is $15 per user per month and starts with a 14-day trial at install. Paid checkout is not open yet, so nothing is charged until you choose to subscribe.</p>
+    <pre><code>npm i -D lake-gate &amp;&amp; npx lake-gate init --cap 5</code></pre>
+    <p>Working solo? Add <code>--try</code>. Run it in your repo, then commit. To block merges, make <code>lake/plan-approval</code> a required check. That needs a public repo, or GitHub Pro or Team for a private one; otherwise the check is advisory. PRs opened by a bot get the check once a person comments, reviews or pushes. Do not run <code>npx lake</code>: that installs an unrelated package.</p>
+  </section>
+
+  <section class="blog-cta" aria-labelledby="p1-cta">
+    <h2 id="p1-cta">Start with plan approval</h2>
+    <p>Put the plan in the pull request and hold the run until a teammate approves that exact version.</p>
+    <p class="cta-row"><a class="button" href="/lake-gate/">About Gate <svg class="i"><use href="#arrow"/></svg></a> <a class="text-link" href="/lake-gate/app/#/demo">Try the live demo <svg class="i"><use href="#up"/></svg></a></p>
+    <p style="margin-top:14px">If you want a look at past Claude Code spend first, the <a href="/waste-calculator/">free waste calculator</a> runs in your browser on a ccusage export. Nothing you paste is uploaded.</p>
+  </section>
+
+  <section aria-labelledby="p1-related">
+    <h2 id="p1-related">Related</h2>
+    <ul>
+      <li><a href="/blog/reviewing-ai-agent-plans/">How to review an AI agent's plan</a></li>
+      <li><a href="/blog/approving-agent-plans-in-pull-requests/">Approve agent plans in the pull request</a></li>
+      <li><a href="/blog/how-much-does-claude-code-cost/">How much does Claude Code cost?</a></li>
+    </ul>
+  </section>
+
+  <section class="sources" aria-labelledby="p1-src">
+    <h2 id="p1-src">Sources</h2>
+    <ul>
+      <li><a href="https://survey.stackoverflow.co/2025/ai">Stack Overflow Developer Survey 2025, AI section</a>: usage, sentiment, trust, "almost right," and the person-in-the-loop figure.</li>
+      <li><a href="https://code.claude.com/docs/en/costs">Anthropic, Manage costs effectively</a>: published enterprise averages and the note that subscription session costs are not the bill.</li>
+      <li><a href="https://code.claude.com/docs/en/permission-modes">Anthropic, Choose a permission mode</a>: plan mode behavior and how approval works in a local session.</li>
+    </ul>
+  </section>
+</article>
+
+</main>
+<footer class="footer container">
+  <a class="wordmark small" href="/" aria-label="Lake home"><img src="/assets/logo-mark.svg" alt="" width="24" height="24"><span>Lake<span class="dot">.</span></span></a>
+  <span>© 2026 Lake · <a href="/license/">Lake License</a></span>
+  <span class="grow"></span>
+  <nav class="foot-links" aria-label="Footer"><a href="/blog/">Blog</a><a href="/platform/">Platform</a><a href="/lake-gate/">Gate</a><a href="/lake-meter/">Meter</a><a href="https://github.com/getlake/lake">GitHub</a></nav>
+  <nav class="foot-links" aria-label="Legal"><a href="/pricing/">Pricing</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/refund/">Refunds</a><a href="/contact/">Contact</a></nav>
+</footer>
+</body>
+</html>
