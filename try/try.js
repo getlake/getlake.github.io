@@ -19,7 +19,7 @@
   const phCapture = (name, props) => { try { window.posthog && window.posthog.capture(name, Object.assign({ page: '/try/', tag: tag }, utm, props || {})); } catch (_) {} };
   const $ = (id) => document.getElementById(id);
 
-  const open = $('cta-open'), form = $('lead-form'), done = $('lead-done'), err = $('lead-err'), email = $('lead-email'), btn = $('lead-submit');
+  const open = $('cta-open'), form = $('lead-form'), done = $('lead-done'), err = $('lead-err'), err2 = $('lead-err2'), email = $('lead-email'), btn = $('lead-submit');
   let clicked = false;
   open.addEventListener('click', () => {
     if (!clicked) { clicked = true; gcEvent('try-cta-click', tag); phCapture('trial_cta_click'); }
@@ -29,7 +29,7 @@
 
   form.addEventListener('submit', async (ev) => {
     ev.preventDefault();
-    err.hidden = true;
+    err.hidden = true; err2.hidden = true;
     const val = (email.value || '').trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)) { err.hidden = false; email.focus(); return; }
     if (form.querySelector('[name=_honey]').value) return;
@@ -50,7 +50,7 @@
       gcEvent('try-submit', tag); phCapture('trial_submit', { kind: body.kind });
       form.hidden = true; done.hidden = false;
     } catch (_) {
-      btn.disabled = false; btn.firstChild.textContent = label; err.hidden = false;
+      btn.disabled = false; btn.firstChild.textContent = label; err2.hidden = false;
     } finally { clearTimeout(to); }
   });
 })();
