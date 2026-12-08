@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Start a 14-day trial · Lake</title>
+<meta name="description" content="Your coding agent doesn't touch code or burn money without approval. Plan approval and per-run spend caps for Claude Code. 14-day free trial, then Team $15 per user per month or Solo $12 per month.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e7c7b">
+<link rel="canonical" href="https://getlake.dev/try/">
+<link rel="icon" href="/assets/logo-mark.svg">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/try/try.css">
+<script data-goatcounter="https://lakehq.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="/assets/ph.js" defer></script>
+<script src="/try/try.js" defer></script>
+<noscript><style>.lead-form[hidden]{display:block!important}.cta-open{display:none!important}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="github" viewBox="0 0 24 24"><path d="M9 19c-4 1.3-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.8 3.3 5.8 3.6 5.8 3.6a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.4 10c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
+  <symbol id="ticket" viewBox="0 0 24 24"><path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4V7Z"/><path d="m9.5 12 1.8 1.8 3.4-3.6"/></symbol>
+  <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5m1-11a3 3 0 0 1 0 6m2 5c0-2-1-3.5-2.5-4.3"/></symbol>
+  <symbol id="coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.6 2.5 2 2.5.9 2.5 2-1.1 2-2.5 2c-1.1 0-2.1-.5-2.6-1.5M12 6.5V8m0 8v1.5"/></symbol>
+</svg>
+<header class="nav container">
+  <a class="wordmark" href="/" aria-label="Lake home"><img src="/assets/logo-mark.svg" alt="" width="32" height="32"><span>Lake<span class="dot">.</span></span></a>
+  <nav aria-label="Main">
+    <a href="/pricing/" class="keep">Pricing</a>
+    <a class="button compact ghost" href="https://github.com/getlake/lake" aria-label="Lake on GitHub"><svg class="i"><use href="#github"/></svg><span class="gh-label">GitHub</span></a>
+  </nav>
+</header>
+<main id="main">
+<section class="try container" aria-labelledby="try-title">
+  <p class="eyebrow"><span class="small-line"></span>For Claude Code teams</p>
+  <h1 id="try-title">Your coding agent doesn't touch code or <em>burn money</em> without approval.</h1>
+  <ul class="benefits">
+    <li><svg class="i"><use href="#ticket"/></svg><span><b>Plan first.</b> Lake Gate blocks Claude Code file edits until the agent's plan is approved.</span></li>
+    <li><svg class="i"><use href="#users"/></svg><span><b>Teammate sign-off.</b> Optionally, a teammate approves the exact plan version in the pull request before merge.</span></li>
+    <li><svg class="i"><use href="#coin"/></svg><span><b>Spend cap per run.</b> At a dollar amount or a share of the 5-hour window, the next tool call becomes a Yes/No prompt. You get a receipt by model and subagent (Lake Meter).</span></li>
+  </ul>
+
+  <div class="offer-box">
+    <p class="offer-head">14 days free, then:</p>
+    <div class="prices">
+      <div><b>$15</b><span>per user / month<br><em>Team</em></span></div>
+      <div><b>$12</b><span>per month<br><em>Solo</em></span></div>
+    </div>
+    <button type="button" class="button cta-open" id="cta-open" aria-expanded="false" aria-controls="lead-form">Start 14-day trial <svg class="i"><use href="#arrow"/></svg></button>
+    <form class="lead-form" id="lead-form" hidden novalidate>
+      <label for="lead-email">Work email</label>
+      <div class="row">
+        <input id="lead-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com" required>
+        <button type="submit" class="button" id="lead-submit">Send me the trial setup <svg class="i"><use href="#arrow"/></svg></button>
+      </div>
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+      <p class="fine">We use your email only to send the trial setup and follow up about it. See the <a href="/privacy/">privacy policy</a> and <a href="/terms/">terms</a>.</p>
+      <p class="err" id="lead-err" role="alert" hidden>Please enter a valid email address, or write to <a href="mailto:hello@getlake.dev">hello@getlake.dev</a>.</p>
+    </form>
+    <div class="done" id="lead-done" role="status" hidden>
+      <svg class="i"><use href="#check"/></svg>
+      <p><b>Thanks, you're on the list.</b> We'll email your trial setup within a day.</p>
+    </div>
+  </div>
+  <p class="try-fine">Lake Gate and Lake Meter are developed by Lake. <a href="/lake-gate/">Lake Gate</a> · <a href="/lake-meter/">Lake Meter</a> · <a href="https://github.com/getlake/lake">GitHub</a></p>
+</section>
+</main>
+<footer class="footer container">
+  <a class="wordmark small" href="/" aria-label="Lake home"><img src="/assets/logo-mark.svg" alt="" width="24" height="24"><span>Lake<span class="dot">.</span></span></a>
+  <span>© 2026 Lake · <a href="/license/">Lake License</a></span>
+  <span class="grow"></span>
+  <nav class="foot-links" aria-label="Legal"><a href="/pricing/">Pricing</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/refund/">Refunds</a><a href="/contact/">Contact</a></nav>
+</footer>
+</body>
+</html>

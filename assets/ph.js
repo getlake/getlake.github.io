@@ -8,7 +8,7 @@
   const UI_HOST = 'https://us.posthog.com';
   const FLAGS = ['hero-shiftleft', 'gate-cta'];
   const STORE = 'lake.ab.';
-  const SENSITIVE = /^\/(waste-calculator|calculator|lake-gate\/app)(\/|$)/;
+  const SENSITIVE = /^\/(waste-calculator|calculator|try|lake-gate\/app)(\/|$)/;
   const page = (location.pathname.replace(/index\.html$/, '') || '/');
   const sensitive = SENSITIVE.test(page);
   const variants = {};

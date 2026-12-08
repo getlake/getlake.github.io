@@ -1,0 +1,27 @@
+.try{padding:72px 0 96px;max-width:760px}
+.try h1{font-weight:620;font-size:clamp(34px,5.4vw,56px);letter-spacing:-.04em;line-height:1.06;margin:20px 0 28px;text-wrap:balance}
+.benefits{display:grid;gap:14px;margin:0 0 34px}
+.benefits li{display:flex;gap:14px;align-items:flex-start;font-size:17px;line-height:1.55;color:var(--ink-2)}
+.benefits li b{color:var(--ink);font-weight:600}
+.benefits .i{margin-top:3px;color:var(--teal);width:22px;height:22px}
+.offer-box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 26px 24px;box-shadow:0 10px 30px #073f4b0f}
+.offer-head{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+.prices{display:flex;gap:40px;margin:12px 0 22px;flex-wrap:wrap}
+.prices>div{display:flex;align-items:baseline;gap:10px}
+.prices b{font-size:46px;font-weight:600;letter-spacing:-.04em;line-height:1.1;font-variant-numeric:tabular-nums}
+.prices span{font-size:14px;color:var(--muted);line-height:1.35}
+.prices span em{font-weight:600;color:var(--ink)}
+.lead-form label{display:block;font-size:14px;font-weight:550;margin-bottom:8px}
+.lead-form .row{display:flex;gap:10px;flex-wrap:wrap}
+.lead-form input[type=email]{flex:1 1 240px;min-height:50px;border:1px solid #b9cfc8;border-radius:12px;padding:0 14px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper)}
+.lead-form input[type=email]:focus{outline:2px solid var(--teal);outline-offset:2px}
+.lead-form .button{white-space:normal;text-align:center}
+.lead-form .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.fine{font-size:13px;color:var(--muted);margin-top:12px}
+.fine a,.try-fine a{text-decoration:underline;text-underline-offset:3px}
+.err{font-size:14px;color:#9a3412;margin-top:10px}
+.done{display:flex;gap:12px;align-items:flex-start;background:var(--ok-bg);border-radius:12px;padding:16px 18px;color:#0d4f40}
+.done .i{color:var(--ok);margin-top:3px}
+.try-fine{font-size:13px;color:var(--muted);margin-top:22px}
+[hidden]{display:none!important}
+@media(max-width:640px){.container.try{width:calc(100% - 40px)}.try{padding:40px 0 64px}.offer-box{padding:20px 18px}.benefits li{font-size:16px}.prices{gap:24px}.prices b{font-size:40px}.lead-form .button{width:100%}}
