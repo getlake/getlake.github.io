@@ -96,7 +96,7 @@
     <h2 id="p1-gate">What Lake puts in front of the agent</h2>
     <p><a href="/lake-gate/">Gate</a> is Lake's plan-approval capability. Plans live in the pull request as versioned files. A teammate or a manager reviews in rounds, comments on exact lines, and approves a specific plan version. Edit one word and the approval no longer applies. A PR check stays red until the current plan is approved, so unapproved work cannot merge.</p>
     <p>Meter, in the same install, puts a recommended model and a dollar range on every step, and a run cap that stops and asks. This is a method you can install, not a case study. We are not claiming a savings figure for your team.</p>
-    <p>Plan approval (Gate) is free for up to 3 users and 20 plan reviews per calendar month per repo. Cost control (Meter) is free forever. Team is $15 per user per month and starts with a 14-day trial at install. Paid checkout is not open yet, so nothing is charged until you choose to subscribe.</p>
+    <p>Lake starts with a 14-day free trial. After the trial, Lake Team is $15 per user per month and Lake Solo is $12 per month.</p>
     <pre><code>npm i -D lake-gate &amp;&amp; npx lake-gate init --cap 5</code></pre>
     <p>Working solo? Add <code>--try</code>. Run it in your repo, then commit. To block merges, make <code>lake/plan-approval</code> a required check. That needs a public repo, or GitHub Pro or Team for a private one; otherwise the check is advisory. PRs opened by a bot get the check once a person comments, reviews or pushes. Do not run <code>npx lake</code>: that installs an unrelated package.</p>
   </section>
