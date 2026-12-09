@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at https://us-assets.i.posthog.com https://us.i.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://lakehq.goatcounter.com https://us-assets.i.posthog.com https://us.i.posthog.com; font-src 'self'; connect-src https://lakehq.goatcounter.com https://us.i.posthog.com https://us-assets.i.posthog.com https://formsubmit.co; worker-src 'self' blob:; form-action 'none'; base-uri 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude Code weekly limit predictor · Lake</title>
+<meta name="description" content="Free, in-browser estimate of what is burning your Claude weekly usage limit and when you will hit the cap at your current pace. Drop your local Claude Code logs or enter your numbers. Nothing is uploaded.">
+<meta property="og:title" content="Claude Code weekly limit predictor · Lake">
+<meta property="og:description" content="What is burning your Claude weekly limit, and when will you hit the cap? Runs entirely in your browser. An estimate, labeled as one.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://getlake.dev/weekly-limit/">
+<meta property="og:site_name" content="Lake">
+<meta property="og:image" content="https://getlake.dev/assets/og-home.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e7c7b">
+<link rel="canonical" href="https://getlake.dev/weekly-limit/">
+<link rel="icon" href="/assets/logo-mark.svg">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/weekly-limit/wl.css">
+<script data-goatcounter="https://lakehq.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="/assets/ph.js" defer></script>
+<script src="/weekly-limit/wl.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="github" viewBox="0 0 24 24"><path d="M9 19c-4 1.3-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.8 3.3 5.8 3.6 5.8 3.6a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.4 10c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
+</svg>
+<header class="nav container">
+  <a class="wordmark" href="/" aria-label="Lake home"><img src="/assets/logo-mark.svg" alt="" width="32" height="32"><span>Lake<span class="dot">.</span></span></a>
+  <nav aria-label="Main">
+    <a href="/waste-calculator/">Waste calculator</a>
+    <a href="/pricing/" class="keep">Pricing</a>
+    <a class="button compact ghost" href="https://github.com/getlake/lake" aria-label="Lake on GitHub"><svg class="i"><use href="#github"/></svg><span class="gh-label">GitHub</span></a>
+  </nav>
+</header>
+<main id="main">
+<article class="container wl">
+  <p class="section-index">Free · runs in your browser · an estimate</p>
+  <h1>Claude Code weekly limit predictor</h1>
+  <p class="doc-lede">See what is burning your weekly Claude quota, and the day and hour you will hit the cap if you keep this pace. For Pro, Max, Ultra and other plans with a weekly cap.</p>
+  <p class="wl-privacy"><svg class="i"><use href="#check"/></svg><span><b>Your logs never leave this page.</b> Files are read and calculated in your browser. There is no upload, and nothing you drop or type is stored. The only thing this page ever sends is the email form at the bottom, if you use it. GoatCounter and PostHog only count that you ran a calculation, never what was in it. Session recording and click auto-capture are off on this page. You can check the network tab.</span></p>
+  <p class="wl-short"><b>Every number here is an estimate.</b> Anthropic does not publish the size of the weekly limit, so this page assumes none: you enter the % your Settings &gt; Usage shows, and it works out the rest. <a href="#wl-honest">What is public and what is not</a>.</p>
+  <noscript><p class="wl-error">This tool needs JavaScript, because the calculation runs in your browser.</p></noscript>
+
+
+  <section class="wl-tool" aria-labelledby="wl-in-h">
+    <h2 id="wl-in-h">1. Your week</h2>
+    <div class="wl-grid">
+      <div class="wl-field"><label for="wl-plan">Plan</label>
+        <select id="wl-plan"><option value="pro">Pro</option><option value="max" selected>Max</option><option value="ultra">Ultra</option><option value="team">Team seat</option><option value="other">Other plan with a weekly cap</option></select></div>
+      <div class="wl-field"><label for="wl-pct">Used so far this week, % <span class="wl-opt">(Settings &gt; Usage)</span></label>
+        <input id="wl-pct" type="number" inputmode="decimal" min="0.1" max="100" step="0.1" placeholder="e.g. 54"></div>
+      <div class="wl-field"><label for="wl-wd">Weekly reset day</label>
+        <select id="wl-wd"><option value="">Not sure (use the last 7 days)</option><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option><option value="0">Sunday</option></select></div>
+      <div class="wl-field"><label for="wl-time">Reset time <span class="wl-opt">(your local time)</span></label>
+        <input id="wl-time" type="time" value="00:00"></div>
+      <div class="wl-field" id="wl-fable-wrap"><label for="wl-fable">Fable meter, % <span class="wl-opt">(optional, if shown)</span></label>
+        <input id="wl-fable" type="number" inputmode="decimal" min="0.1" max="100" step="0.1" placeholder="e.g. 30"></div>
+      <div class="wl-field"><label for="wl-pace">Pace to project</label>
+        <select id="wl-pace"><option value="since">Average since the reset</option><option value="72h">Last 72 hours</option><option value="24h">Last 24 hours</option></select></div>
+    </div>
+    <p class="wl-fine">Without the percentage you still get usage by model, project and subagent, but no projection: the cap is not public, so the percentage is how the tool learns it.</p>
+
+    <h2 id="wl-mode-h" class="wl-h2">2. Your usage</h2>
+    <div class="wl-tabs" role="tablist" aria-labelledby="wl-mode-h">
+      <button type="button" role="tab" id="tab-logs" aria-selected="true" aria-controls="panel-logs">Drop my Claude Code logs</button>
+      <button type="button" role="tab" id="tab-hand" aria-selected="false" aria-controls="panel-hand" tabindex="-1">Enter numbers by hand</button>
+    </div>
+
+    <div id="panel-logs" role="tabpanel" aria-labelledby="tab-logs">
+      <p class="wl-help">Claude Code keeps one JSONL log per session in <code>~/.claude/projects/</code> (or <code>$CLAUDE_CONFIG_DIR/projects</code>). Subagents are logged under <code>&lt;session&gt;/subagents/</code>. Drop the whole <code>projects</code> folder, or some files, or paste lines below. Only logs touched in the last 8 days are read. Claude Code keeps logs for 30 days by default.</p>
+      <div class="wl-drop" id="wl-drop">
+        <label for="wl-paste" class="wl-sr">Paste JSONL lines</label>
+        <textarea id="wl-paste" spellcheck="false" placeholder="Drop files or the projects folder here, or paste JSONL lines."></textarea>
+        <p class="wl-droptext"><label class="wl-filebtn" for="wl-files">Choose files</label><input id="wl-files" type="file" accept=".jsonl,.json,.txt" multiple> · <label class="wl-filebtn" for="wl-folder">Choose a folder</label><input id="wl-folder" type="file" webkitdirectory multiple></p>
+      </div>
+      <p class="wl-status" id="wl-filestat" role="status" aria-live="polite"></p>
+    </div>
+
+    <div id="panel-hand" role="tabpanel" aria-labelledby="tab-hand" hidden>
+      <p class="wl-help">No logs handy? Use the percentage and reset above. Optionally add what you remember using, to see the split.</p>
+      <div class="wl-grid">
+        <div class="wl-field"><label for="wl-pct24">Used 24 hours ago, % <span class="wl-opt">(optional, gives a recent pace)</span></label>
+          <input id="wl-pct24" type="number" inputmode="decimal" min="0" max="100" step="0.1" placeholder="e.g. 41"></div>
+      </div>
+      <div class="wl-field"><label for="wl-burn">What is burning it <span class="wl-opt">(optional, one per line: name, share or amount)</span></label>
+        <textarea id="wl-burn" class="wl-small" spellcheck="false" placeholder="opus on the api repo, 40&#10;subagent reviewers, 25&#10;docs site, 5"></textarea></div>
+    </div>
+
+    <p class="wl-error" id="wl-error" role="alert" hidden></p>
+    <p class="wl-actions"><button type="button" class="button" id="wl-run">Predict my limit <svg class="i"><use href="#arrow"/></svg></button> <button type="button" class="button ghost-btn" id="wl-sample">Try with sample data</button> <button type="button" class="wl-linkbtn" id="wl-clear">Clear</button></p>
+    <p class="wl-fine">The sample is synthetic: made-up projects, token counts and a made-up percentage. It is not anyone's real usage.</p>
+    <details class="wl-assume"><summary>How the units are counted (adjust)</summary>
+      <div class="wl-field"><label for="wl-metric">Count tokens as</label>
+        <select id="wl-metric"><option value="nocache" selected>Input + output + cache writes (cache reads excluded)</option><option value="all">All tokens, including cache reads</option><option value="out">Output tokens only</option></select></div>
+      <p class="wl-fine">Anthropic does not publish how it weighs input, output and cached tokens against the weekly limit. This is a stand-in. Your cap is calibrated in the same unit, so the projection mostly does not depend on the choice, but the split between burners can.</p>
+    </details>
+  </section>
+
+  <div id="wl-report" class="wl-report" hidden aria-live="polite"></div>
+
+  <section aria-labelledby="wl-honest">
+    <h2 id="wl-honest">What is public about the limits, and what is not</h2>
+    <ul>
+      <li><b>Public:</b> paid plans have a five-hour session limit and a weekly limit across all models. The weekly limit resets at a fixed day and time assigned to your account, shown under Settings &gt; Usage. Claude and Claude Code share the same limits. Max is described as 5x Pro's usage every week. Ultra has no five-hour limit on verified accounts. Max and Ultra also show a separate weekly limit for Fable models.</li>
+      <li><b>Not public:</b> the size of the weekly limit. Anthropic gives no token, message or hour count for the current plans, says limits can change at its discretion, and says usage depends on model, effort, conversation length and tools. <b>So this page assumes no cap number.</b> You tell it the percentage Settings &gt; Usage shows now, and it works out your cap in the same units as your logs.</li>
+      <li><b>Every number here is an estimate.</b> The tool counts tokens from logs on this one machine. It cannot see claude.ai chats, other machines, or the exact weights Anthropic applies. Treat the projected day and hour as a rough guide, not a promise.</li>
+    </ul>
+    <p class="wl-fine">Sources: <a href="https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work">usage and length limits</a>, <a href="https://support.claude.com/en/articles/11049741-what-is-the-max-plan">Max plan</a>, <a href="https://support.claude.com/en/articles/11145838-using-claude-code-with-your-pro-or-max-plan">Claude Code with Pro, Max or Ultra</a>, <a href="https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan">Fable models on your plan</a> (Anthropic help center, read 9 Dec 2026). Log layout: <a href="https://ccusage.com/guide/claude">ccusage</a> and a <a href="https://github.com/dutchdata/claude-transcript/blob/main/FORMAT.md">community format reference</a>.</p>
+  </section>
+  <section aria-labelledby="wl-how"><h2 id="wl-how">How it works, and its limits</h2>
+  <ul>
+    <li><b>Reading logs:</b> it reads every <code>assistant</code> line with a <code>message.usage</code> block, counts each API message once (Claude Code can repeat the same usage on several lines, so it de-duplicates by message id and request id), and keeps only messages inside your week. Subagent lines are recognised by <code>isSidechain</code>, an <code>agentId</code>, or a <code>/subagents/</code> path. If you also drop the <code>agent-*.meta.json</code> files, subagents are grouped by their type.</li>
+    <li><b>Projecting:</b> your cap in tokens = tokens used this week &divide; the percentage you entered. Pace = tokens per hour over the window you chose. Hit time = now + remaining tokens &divide; pace, at a constant pace. Real work comes in bursts, so the actual hit can come earlier or later.</li>
+    <li><b>Blind spots:</b> usage from claude.ai chat, Claude Desktop, other machines, deleted logs, and Anthropic's own weights and any limit changes are not in your logs. If much of your usage happens elsewhere, the cap is understated and the projection is too early.</li>
+    <li><b>By hand:</b> the same projection from your percentage and reset time, using straight-line pace. No logs needed.</li>
+  </ul></section>
+
+  <section class="wl-lead" aria-labelledby="wl-lead-h">
+    <h2 id="wl-lead-h">Get the full version</h2>
+    <p>Alerts before you hit the cap, and per-run caps that stop one run from eating your week. We have not built this yet. We are checking whether it is worth building, so leaving your email puts you first in line. Nothing is charged.</p>
+    <form id="wl-form" novalidate>
+      <label for="wl-email">Email</label>
+      <div class="wl-row2">
+        <input id="wl-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required>
+        <button type="submit" class="button" id="wl-submit">Get the full version <svg class="i"><use href="#arrow"/></svg></button>
+      </div>
+      <label class="wl-check"><input type="checkbox" id="wl-pay" name="pay_intent"> <span>I'd pay $9/month for this</span></label>
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="wl-hp">
+      <p class="wl-fine"><b>Privacy:</b> we receive your email, whether you ticked the box, the plan you picked, whether you ran the calculator, the campaign tags (UTM) in the address, the page you came from and the time. Never your logs or numbers. We use them only to tell you about this and follow up, and keep them for up to 12 months. The form is handled by FormSubmit (formsubmit.co). See the <a href="/privacy/">privacy policy</a>.</p>
+      <p class="wl-error" id="wl-ferr" role="alert" hidden>Please enter a valid email address, or write to <a href="mailto:hello@getlake.dev">hello@getlake.dev</a>.</p>
+      <p class="wl-error" id="wl-ferr2" role="alert" hidden>Sorry, that did not go through. Please try again, or write to <a href="mailto:hello@getlake.dev">hello@getlake.dev</a>.</p>
+    </form>
+    <div class="wl-done" id="wl-done" role="status" hidden><svg class="i"><use href="#check"/></svg><p><b>Thanks, you're on the list.</b> <span id="wl-done-pay" hidden>We noted that you'd pay $9/month.</span> We'll email you when there is something to try.</p></div>
+  </section>
+
+  <p class="wl-fine wl-foot">Lake builds approval and cost controls for Claude Code: <a href="/lake-gate/">Lake Gate</a> · <a href="/lake-meter/">Lake Meter</a> · <a href="/waste-calculator/">Waste calculator</a>. Not affiliated with Anthropic.</p>
+</article>
+</main>
+<footer class="footer container">
+  <a class="wordmark small" href="/" aria-label="Lake home"><img src="/assets/logo-mark.svg" alt="" width="24" height="24"><span>Lake<span class="dot">.</span></span></a>
+  <span>© 2026 Lake · <a href="/license/">Lake License</a></span>
+  <span class="grow"></span>
+  <nav class="foot-links" aria-label="Legal"><a href="/pricing/">Pricing</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/refund/">Refunds</a><a href="/contact/">Contact</a></nav>
+</footer>
+</body>
+</html>

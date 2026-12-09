@@ -8,7 +8,8 @@
   const UI_HOST = 'https://us.posthog.com';
   const FLAGS = ['hero-shiftleft', 'gate-cta'];
   const STORE = 'lake.ab.';
-  const SENSITIVE = /^\/(waste-calculator|calculator|try|lake-gate\/app)(\/|$)/;
+  const SENSITIVE = /^\/(waste-calculator|calculator|try|weekly-limit|lake-gate\/app)(\/|$)/;
+  const NO_AUTOCAPTURE = /^\/weekly-limit(\/|$)/; // results show the visitor's own project names; keep click text out of analytics
   const page = (location.pathname.replace(/index\.html$/, '') || '/');
   const sensitive = SENSITIVE.test(page);
   const variants = {};
@@ -199,7 +200,7 @@
       api_host: API_HOST,
       ui_host: UI_HOST,
       person_profiles: 'identified_only',
-      autocapture: true,
+      autocapture: !NO_AUTOCAPTURE.test(page),
       capture_pageview: true,
       capture_pageleave: true,
       persistence: 'localStorage+cookie',
