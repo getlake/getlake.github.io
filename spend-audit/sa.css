@@ -1,0 +1,33 @@
+.sa{padding:72px 0 96px;max-width:760px}
+.sa h1{font-weight:620;font-size:clamp(32px,5vw,52px);letter-spacing:-.04em;line-height:1.08;margin:20px 0 20px;text-wrap:balance}
+.sa-lede{font-size:18px;line-height:1.55;color:var(--ink-2);margin:0 0 30px}
+.benefits{display:grid;gap:14px;margin:0 0 22px}
+.benefits li{display:flex;gap:14px;align-items:flex-start;font-size:16.5px;line-height:1.55;color:var(--ink-2)}
+.benefits li b{color:var(--ink);font-weight:600}
+.benefits .i{margin-top:3px;color:var(--teal);width:22px;height:22px;flex:none}
+.offer-box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 26px 24px;box-shadow:0 10px 30px #073f4b0f}
+.offer-head{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--muted);margin-bottom:12px}
+.sa-what{font-size:16.5px;line-height:1.55;color:var(--ink-2);margin:0 0 16px}
+.sa-trust{display:flex;gap:12px;align-items:flex-start;background:var(--ok-bg);border-radius:12px;padding:14px 16px;color:#0d4f40;margin:0 0 22px;font-size:15.5px;line-height:1.5}
+.sa-trust .i{color:var(--ok);margin-top:2px;width:20px;height:20px;flex:none}
+.lead-form label{display:block;font-size:14px;font-weight:550;margin:16px 0 8px}
+.lead-form .opt{font-weight:400;color:var(--muted)}
+.lead-form input[type=email],.lead-form select,.lead-form textarea{width:100%;min-height:50px;border:1px solid #b9cfc8;border-radius:12px;padding:0 14px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper)}
+.lead-form textarea{padding:12px 14px;resize:vertical}
+.lead-form input:focus,.lead-form select:focus,.lead-form textarea:focus{outline:2px solid var(--teal);outline-offset:2px}
+.lead-form fieldset{border:0;padding:0;margin:16px 0 0}
+.lead-form legend{font-size:14px;font-weight:550;margin-bottom:6px;padding:0}
+.lead-form label.chk{display:inline-flex;align-items:center;gap:8px;margin:4px 18px 4px 0;font-weight:450;font-size:15.5px}
+.lead-form .chk input{width:18px;height:18px;accent-color:var(--teal)}
+.lead-form .button{white-space:normal;text-align:center;margin-top:20px}
+.lead-form .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.fine{font-size:13px;color:var(--muted);margin-top:14px;line-height:1.5}
+.fine a,.try-fine a,.sa-p a{text-decoration:underline;text-underline-offset:3px}
+.err{font-size:14px;color:#9a3412;margin-top:10px}
+.done{display:flex;gap:12px;align-items:flex-start;background:var(--ok-bg);border-radius:12px;padding:16px 18px;color:#0d4f40}
+.done .i{color:var(--ok);margin-top:3px}
+.sa-h2{font-size:22px;font-weight:600;letter-spacing:-.02em;margin:40px 0 10px}
+.sa-p{font-size:16.5px;line-height:1.6;color:var(--ink-2)}
+.try-fine{font-size:13px;color:var(--muted);margin-top:28px}
+[hidden]{display:none!important}
+@media(max-width:640px){.container.sa{width:calc(100% - 40px)}.sa{padding:40px 0 64px}.offer-box{padding:20px 18px}.lead-form .button{width:100%}}
