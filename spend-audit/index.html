@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://lakehq.goatcounter.com; font-src 'self'; connect-src https://lakehq.goatcounter.com https://formsubmit.co; form-action 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Free 10-minute AI coding spend audit · Lake</title>
-<meta name="description" content="Which developer and which repo is burning your team's Claude Code and Codex API spend? A free 10-minute audit of your usage export: spend per dev, per repo, per model, and the top waste patterns. Read-only. We never need API keys.">
-<meta property="og:title" content="Free 10-minute AI coding spend audit · Lake">
-<meta property="og:description" content="Know who and which repo is burning your team's Claude Code and Codex API spend. Read-only, nothing installed, no API keys.">
+<title>Instant AI coding spend report, in your browser · Lake</title>
+<meta name="description" content="Paste or upload your Claude Console, OpenAI, ccusage or Claude Code usage export and get an instant spend report: by model, key and day, a run-rate and concrete savings. Parsed 100% in your browser. Nothing is uploaded.">
+<meta property="og:title" content="Instant AI coding spend report, in your browser · Lake">
+<meta property="og:description" content="Instant spend report from your usage export. Runs in your browser, nothing uploaded, no email needed.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://getlake.dev/spend-audit/">
 <meta property="og:site_name" content="Lake">
@@ -21,8 +21,9 @@
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/spend-audit/sa.css">
 <script data-goatcounter="https://lakehq.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="/spend-audit/sa-parse.js" defer></script>
 <script src="/spend-audit/sa.js" defer></script>
-<noscript><style>.lead-form[hidden]{display:block!important}.cta-open{display:none!important}</style></noscript>
+
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -44,55 +45,75 @@
 </header>
 <main id="main">
 <section class="sa container" aria-labelledby="sa-title">
-  <p class="eyebrow"><span class="small-line"></span>For engineering managers · free · 10 minutes</p>
-  <h1 id="sa-title">Know who, and which repo, is <em>burning your team's</em> Claude Code and Codex API spend.</h1>
-  <p class="sa-lede">The invoice says one number. It does not say which developer, which repo or which model it came from. In 10 minutes we show you.</p>
+  <p class="eyebrow"><span class="small-line"></span>For engineering managers · free · no email needed</p>
+  <h1 id="sa-title">Paste your Claude or OpenAI usage export. <em>See where the spend goes.</em></h1>
+  <p class="sa-lede">An instant report in your browser: spend by model, key and day, a monthly run-rate, and a few concrete ways to cut it. Nothing is uploaded.</p>
 
-  <div class="offer-box">
-    <p class="offer-head">Free 10-minute AI coding spend audit</p>
-    <p class="sa-what">You share a usage export from Anthropic or OpenAI, or Claude Code OpenTelemetry (OTel) usage data. We look at it together and show you:</p>
-    <ul class="benefits">
-      <li><svg class="i"><use href="#users"/></svg><span><b>Spend per developer</b> and <b>per repo</b>, where your data identifies them. If it does not, we tell you the one tag to add so it does.</span></li>
-      <li><svg class="i"><use href="#coin"/></svg><span><b>Spend per model</b>, so you can see what the expensive tier is actually being used for.</span></li>
-      <li><svg class="i"><use href="#check"/></svg><span><b>The top waste patterns</b> in your data, such as runaway sessions, retries, oversized context and the wrong model for the job. We only name patterns the data shows.</span></li>
-    </ul>
-    <p class="sa-trust"><svg class="i"><use href="#shield"/></svg><span><b>Read-only. Nothing installed.</b> We never need your API keys, and we do not ask for them. You can redact names and repos before you share.</span></p>
+  <div class="offer-box report-box" id="report-box">
+    <p class="offer-head">Instant spend report</p>
+    <noscript><p class="err">The report runs in your browser and needs JavaScript.</p></noscript>
+    <label class="in-label" for="sa-input">Paste your usage export, or upload a file</label>
+    <textarea id="sa-input" rows="6" spellcheck="false" autocomplete="off" placeholder="Paste CSV, JSON or text here: Anthropic Console usage/cost CSV, OpenAI usage CSV, ccusage output, Claude Code /cost, or an invoice."></textarea>
+    <div class="rep-actions">
+      <button type="button" class="button" id="run-report">Run my report <svg class="i"><use href="#arrow"/></svg></button>
+      <label class="button ghost file-btn" for="sa-file">Upload a file<input id="sa-file" type="file" accept=".csv,.tsv,.json,.txt,.log,text/*,application/json"></label>
+      <button type="button" class="button ghost" id="run-sample">Try with sample data</button>
+    </div>
+    <p class="sa-trust"><svg class="i"><use href="#shield"/></svg><span><b>100% in your browser.</b> Your data is parsed locally and never sent anywhere: no upload, no server, no API keys. We only count that a report was run, never what was in it.</span></p>
+    <p class="err" id="rep-err" role="alert" hidden></p>
+    <details class="formats">
+      <summary>Which files work?</summary>
+      <ul>
+        <li><b>Anthropic Console</b>: the CSV export from the Usage or Cost page, or Usage and Cost API JSON.</li>
+        <li><b>OpenAI</b>: the CSV export from Usage (Activity data or Cost data), or Usage and Costs API JSON.</li>
+        <li><b>ccusage</b>: <code>ccusage daily --json</code> (best), or its terminal table pasted as text.</li>
+        <li><b>Claude Code</b>: the text printed by <code>/cost</code> (one session).</li>
+        <li><b>Invoice text</b>: lines that end in a dollar amount (best effort).</li>
+        <li><b>Any CSV</b> with date, model, cost or token columns. Columns are matched by header name, because the vendors do not publish their CSV headers. If yours is not recognized, you will see the headers we found.</li>
+      </ul>
+    </details>
+  </div>
 
-    <button type="button" class="button cta-open" id="cta-open" aria-expanded="false" aria-controls="lead-form">Get my free audit <svg class="i"><use href="#arrow"/></svg></button>
-    <form class="lead-form" id="lead-form" hidden novalidate>
-      <label for="sa-email">Work email</label>
+  <div id="report" class="report" aria-live="polite" hidden></div>
+
+  <div class="offer-box followup" id="followup" hidden>
+    <p class="offer-head">Next step</p>
+    <p class="sa-what"><b>Want this weekly for your team, with per-dev budgets?</b> Leave your email. It is planned, not built yet, so there is nothing to buy today. We email you when it exists. We do not receive your report.</p>
+    <form class="lead-form inline-form" id="fu-form" novalidate>
+      <label for="fu-email" class="vh">Work email</label>
+      <input id="fu-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com" required>
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+      <button type="submit" class="button" id="fu-submit">Notify me <svg class="i"><use href="#arrow"/></svg></button>
+    </form>
+    <p class="err" id="fu-err" role="alert" hidden>Please enter a valid email, or write to <a href="mailto:hello@getlake.dev">hello@getlake.dev</a>.</p>
+    <p class="err" id="fu-err2" role="alert" hidden>Sorry, that did not go through. Please try again, or write to <a href="mailto:hello@getlake.dev">hello@getlake.dev</a>.</p>
+    <div class="done" id="fu-done" role="status" hidden><svg class="i"><use href="#check"/></svg><p><b>Thanks, noted.</b> We will only email you about this.</p></div>
+    <p class="fine"><b>Privacy:</b> we receive the email you type, the campaign tags (UTM) in the address, the page you came from, the time, and whether you ran a report. Never your usage data. The form is handled by FormSubmit (formsubmit.co). See the <a href="/privacy/">privacy policy</a>.</p>
+  </div>
+
+  <div class="offer-box audit-box">
+    <p class="offer-head">Prefer a human to look at it? Free 10-minute audit</p>
+    <p class="sa-what">Send us a usage export from Anthropic or OpenAI, or Claude Code OpenTelemetry (OTel) data. We look at it with you and show spend per developer and per repo where your data identifies them, spend per model, and the waste patterns the data shows. Read-only: we never need your API keys, and you can redact names and repos first.</p>
+    <form class="lead-form inline-form" id="lead-form" novalidate>
+      <label for="sa-email" class="vh">Work email</label>
       <input id="sa-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com" required>
-      <label for="sa-size">Team size (developers)</label>
-      <select id="sa-size" name="team_size" required>
-        <option value="">Choose one</option>
-        <option>1 to 4</option><option>5 to 10</option><option>11 to 25</option><option>26 to 50</option><option>51 to 200</option><option>More than 200</option>
-      </select>
-      <fieldset>
-        <legend>Which tools does your team use through the API?</legend>
-        <label class="chk"><input type="checkbox" name="tools" value="Claude Code"> <span>Claude Code</span></label>
-        <label class="chk"><input type="checkbox" name="tools" value="Codex"> <span>Codex</span></label>
-        <label class="chk"><input type="checkbox" name="tools" value="Cursor"> <span>Cursor</span></label>
-        <label class="chk"><input type="checkbox" name="tools" value="Other"> <span>Other</span></label>
-      </fieldset>
-      <label for="sa-note">Anything we should know? <span class="opt">(optional)</span></label>
-      <textarea id="sa-note" name="note" rows="3" maxlength="600" placeholder="For example: how you are billed today, or what you wish you could see."></textarea>
       <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
       <button type="submit" class="button" id="lead-submit">Request my free audit <svg class="i"><use href="#arrow"/></svg></button>
-      <p class="fine"><b>Privacy:</b> we receive your email, team size, tools, your note, the campaign tags (UTM) in the address, the page you came from and the time. Never your usage data or API keys. We use them only to schedule and follow up on the audit, and keep them for up to 12 months. The form is handled by FormSubmit (formsubmit.co). See the <a href="/privacy/">privacy policy</a> and <a href="/terms/">terms</a>.</p>
-      <p class="err" id="lead-err2" role="alert" hidden>Sorry, that did not go through. Please try again, or write to <a href="mailto:hello@getlake.dev">hello@getlake.dev</a>.</p>
-      <p class="err" id="lead-err" role="alert" hidden>Please enter a valid work email and choose your team size, or write to <a href="mailto:hello@getlake.dev">hello@getlake.dev</a>.</p>
     </form>
+    <p class="err" id="lead-err" role="alert" hidden>Please enter a valid work email, or write to <a href="mailto:hello@getlake.dev">hello@getlake.dev</a>.</p>
+    <p class="err" id="lead-err2" role="alert" hidden>Sorry, that did not go through. Please try again, or write to <a href="mailto:hello@getlake.dev">hello@getlake.dev</a>.</p>
     <div class="done" id="lead-done" role="status" hidden>
       <svg class="i"><use href="#check"/></svg>
       <p><b>Thanks, you're on the list.</b> We'll email you within a day to set up your 10 minutes. Nothing to install, and no API keys needed.</p>
     </div>
+    <p class="fine"><b>Privacy:</b> we receive your email, the campaign tags (UTM) in the address, the page you came from and the time. Never your usage data or API keys. We use them only to follow up on the audit, and keep them for up to 12 months. The form is handled by FormSubmit (formsubmit.co). See the <a href="/privacy/">privacy policy</a> and <a href="/terms/">terms</a>.</p>
   </div>
 
   <h2 class="sa-h2">Who it's for</h2>
   <p class="sa-p">Engineering managers, tech leads and CTOs of teams of about 5 to 50 developers whose Claude Code, Codex or similar tools are billed by API usage, and who cannot answer "who spent what, on which repo" from the billing page.</p>
 
   <h2 class="sa-h2">What we are and are not</h2>
-  <p class="sa-p">This is a manual, one-off audit of data you choose to share. It is not a product you need to install or sign up for. We are checking whether a recurring per-developer and per-repo spend report with budget alerts is worth building. It is planned, at about $49 per month, and it is not available yet. There is nothing to buy today.</p>
+  <p class="sa-p">The instant report is a free tool that runs in your browser. The audit is a manual, one-off look at data you choose to share. Neither needs an install or a sign-up. We are checking whether a recurring per-developer and per-repo spend report with budget alerts is worth building. It is planned, at about $49 per month, and it is not available yet. There is nothing to buy today.</p>
   <p class="try-fine">Lake builds approval and cost controls for Claude Code: <a href="/lake-gate/">Lake Gate</a> · <a href="/lake-meter/">Lake Meter</a> · <a href="https://github.com/getlake/lake">GitHub</a>. Not affiliated with Anthropic or OpenAI.</p>
 </section>
 </main>
