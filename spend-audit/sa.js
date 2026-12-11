@@ -1,6 +1,7 @@
-// /spend-audit/: (A) instant in-browser spend report, (B) one-field lead form.
+// /spend-audit/: (A) instant in-browser spend preview: headline free, full report unlocked in place by a work email,
+// (B) pricing block with a one-field "reserve" form, (C) secondary one-field audit lead form.
 // The usage data you paste or upload is parsed in this tab by /spend-audit/sa-parse.js and never leaves it.
-// GoatCounter gets counts only (page view + events sa_cta_click, sa_submit, sa_report_run, sa_sample_run, sa_parse_fail),
+// GoatCounter gets counts only (page view + events sa_cta_click, sa_submit, sa_report_run, sa_sample_run, sa_parse_fail, sa_unlock, sa_reserve),
 // each with a title of utm_source/utm_campaign/utm_content (+ a format or failure label). Never file contents.
 // The only network call that carries user input is the email form, to FormSubmit.
 (() => {
@@ -32,7 +33,8 @@
     const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 110000);
     const body = Object.assign({
       email: val,
-      _subject: (isTest ? '[Lake spend-audit lead] TEST ' : '[Lake spend-audit lead] ') + tag,
+      _subject: kindExtra.subject ? '[Lake spend-audit lead] ' + (isTest ? 'TEST ' : '') + kindExtra.subject
+        : (isTest ? '[Lake spend-audit lead] TEST ' : '[Lake spend-audit lead] ') + tag,
       _template: 'table', _captcha: 'false',
       kind: isTest ? 'test' : (kindExtra.kind || 'lead'),
       tag: tag, landing: location.pathname, referrer: document.referrer || '', submitted_at: new Date().toISOString()
@@ -60,13 +62,45 @@
     sendLead(form, email, $('lead-submit'), { kind: 'lead' }, () => { form.hidden = true; $('lead-done').hidden = false; }, () => { err2.hidden = false; });
   });
 
-  const fuForm = $('fu-form'), fuEmail = $('fu-email');
   let lastRun = { kind: 'report', fmt: '' };
-  fuForm.addEventListener('submit', (ev) => {
-    ev.preventDefault(); $('fu-err').hidden = true; $('fu-err2').hidden = true;
-    if (!EMAIL_RE.test((fuEmail.value || '').trim())) { $('fu-err').hidden = false; fuEmail.focus(); return; }
-    sendLead(fuForm, fuEmail, $('fu-submit'), { kind: 'report_followup', fields: { after_report: lastRun.kind === 'sample' ? 'sample' : 'own data', report_format: lastRun.fmt }, titleSuffix: ' | followup' },
-      () => { fuForm.hidden = true; $('fu-done').hidden = false; }, () => { $('fu-err2').hidden = false; });
+  let unlocked = false; // full report unlocked in this tab after a valid email was submitted
+  let lastGate = null;  // unlock form of the report on screen, if locked
+
+  // Unlock form: the email goes to FormSubmit; the full report then opens in place, from data already in this tab.
+  function wireUnlock(f) {
+    const em = f.querySelector('input[type=email]'), btn = f.querySelector('button[type=submit]');
+    const e1 = f.parentNode.querySelector('.un-err'), e2 = f.parentNode.querySelector('.un-err2');
+    f.addEventListener('submit', (ev) => {
+      ev.preventDefault(); e1.hidden = true; e2.hidden = true;
+      if (!EMAIL_RE.test((em.value || '').trim())) { e1.hidden = false; em.focus(); return; }
+      const own = lastRun.kind === 'sample' ? 'sample' : 'own data';
+      sendLead(f, em, btn, { kind: 'full_report', subject: 'full-report', fields: { after_report: own, report_format: lastRun.fmt }, titleSuffix: ' | full-report' },
+        () => { unlocked = true; gcEvent('sa_unlock', tag + ' | ' + lastRun.fmt); unlockAll(); },
+        () => { e2.hidden = false; });
+    });
+  }
+  function unlockAll() {
+    document.querySelectorAll('.rp-lockwrap.locked').forEach((w) => {
+      w.classList.remove('locked');
+      const body = w.querySelector('.rp-lockbody'); if (body) { body.removeAttribute('aria-hidden'); body.inert = false; }
+      const gate = w.querySelector('.rp-gate'); if (gate) gate.remove();
+    });
+    const note = document.querySelector('.rp-unlocked'); if (note) note.hidden = false;
+  }
+
+  // ---------- reserve form (pricing block) ----------
+  const rsBtn = $('reserve-btn'), rsWrap = $('rs-wrap'), rsForm = $('rs-form'), rsEmail = $('rs-email');
+  let reserved = false;
+  rsBtn.addEventListener('click', () => {
+    gcEvent('sa_reserve', tag); // window.goatcounter.count({path:'sa_reserve',event:true})
+    if (reserved) return;
+    rsWrap.hidden = false; rsBtn.setAttribute('aria-expanded', 'true'); rsEmail.focus();
+  });
+  rsForm.addEventListener('submit', (ev) => {
+    ev.preventDefault(); $('rs-err').hidden = true; $('rs-err2').hidden = true;
+    if (!EMAIL_RE.test((rsEmail.value || '').trim())) { $('rs-err').hidden = false; rsEmail.focus(); return; }
+    sendLead(rsForm, rsEmail, $('rs-submit'), { kind: 'reserve', subject: 'reserve', fields: { after_report: lastRun.fmt ? (lastRun.kind === 'sample' ? 'sample' : 'own data') : 'no report', report_format: lastRun.fmt }, titleSuffix: ' | reserve' },
+      () => { reserved = true; rsWrap.hidden = true; rsBtn.hidden = true; $('rs-done').hidden = false; }, () => { $('rs-err2').hidden = false; });
   });
 
   // ---------- instant report ----------
@@ -108,25 +142,47 @@
     if (S.costKnown) tiles.appendChild(tile('Total spend', money(S.total), S.first ? S.first + ' to ' + S.last : 'no dates in file'));
     else tiles.appendChild(tile('Total tokens', P.abbr(S.tokensTotal), 'no cost column in this file'));
     tiles.appendChild(tile('Projected per month', S.monthly ? money(S.monthly) : 'n/a', S.monthly ? 'from ' + S.spanDays + ' days of data' : (S.costKnown ? 'needs dates over 2+ days' : 'needs cost and dates')));
-    if (S.tokens.any && S.tokens.in + S.tokens.cr + S.tokens.cw > 0 && (S.tokens.cr || S.tokens.cw)) tiles.appendChild(tile('Cache-read share', P.pct(S.tokens.cr / (S.tokens.in + S.tokens.cr + S.tokens.cw)), 'of input tokens'));
-    else tiles.appendChild(tile('Rows read', String(S.rowCount), S.info.skipped ? S.info.skipped + ' skipped' : 'none skipped'));
-    out.appendChild(tiles);
+    let third;
+    if (S.tokens.any && S.tokens.in + S.tokens.cr + S.tokens.cw > 0 && (S.tokens.cr || S.tokens.cw)) third = tile('Cache-read share', P.pct(S.tokens.cr / (S.tokens.in + S.tokens.cr + S.tokens.cw)), 'of input tokens');
+    else third = tile('Rows read', String(S.rowCount), S.info.skipped ? S.info.skipped + ' skipped' : 'none skipped');
 
-    const sv = h('section', 'rp-sec'); sv.appendChild(h('h3', null, 'Where you could save'));
-    S.suggestions.forEach((s, i) => {
+    const sugCard = (s, i, n) => {
       const c = h('div', 'sug'); const top = h('div', 'sug-top');
-      add(top, h('span', 'sug-n', String(i + 1)), h('b', null, s.title));
+      add(top, h('span', 'sug-n', n != null ? n : String(i + 1)), h('b', null, s.title));
       c.appendChild(top); c.appendChild(h('p', null, s.body));
       if (s.impact) { const im = h('p', 'sug-imp'); add(im, h('span', null, 'Rough impact: '), h('b', null, s.impact)); c.appendChild(im); }
       if (s.assume) c.appendChild(h('p', 'sug-as', s.assume));
-      sv.appendChild(c);
-    });
-    sv.appendChild(h('p', 'sug-note', 'These are estimates from your numbers plus the stated assumptions, not guarantees. Check current vendor pricing before you act.'));
-    out.appendChild(sv);
+      return c;
+    };
+    const SUG_NOTE = 'These are estimates from your numbers plus the stated assumptions, not guarantees. Check current vendor pricing before you act.';
+    const sv = h('section', 'rp-sec'); sv.appendChild(h('h3', null, 'Where you could save'));
+    S.suggestions.forEach((s, i) => sv.appendChild(sugCard(s, i)));
+    sv.appendChild(h('p', 'sug-note', SUG_NOTE));
 
-    if (S.byModel.length) out.appendChild(barTable('By model', S.byModel, S));
+    const lock = !isSample && !unlocked; // own data: headline only, the rest behind a work email
+    const rest = h('div', 'rp-rest');
+    if (lock) {
+      tiles.classList.add('tiles-2'); out.appendChild(tiles);
+      const best = S.suggestions[0];
+      if (best) {
+        const bs = h('section', 'rp-sec rp-best'); bs.appendChild(h('h3', null, 'Biggest saving we found'));
+        bs.appendChild(sugCard(best, 0, '★')); bs.appendChild(h('p', 'sug-note', SUG_NOTE));
+        out.appendChild(bs);
+      }
+      const t3 = h('div', 'tiles tiles-1'); t3.appendChild(third); rest.appendChild(t3);
+      if (S.suggestions.length > 1) {
+        const os = h('section', 'rp-sec'); os.appendChild(h('h3', null, 'Other ways to save'));
+        S.suggestions.slice(1).forEach((s, i) => os.appendChild(sugCard(s, i + 1)));
+        rest.appendChild(os);
+      }
+    } else {
+      tiles.appendChild(third); out.appendChild(tiles);
+      rest.appendChild(sv);
+    }
+
+    if (S.byModel.length) rest.appendChild(barTable('By model', S.byModel, S));
     const labels = { user: 'By user', key: 'By API key', ws: 'By workspace', proj: 'By project / repo', sess: 'By session', item: 'By line item' };
-    ['user', 'key', 'ws', 'proj', 'sess', 'item'].forEach((f) => { if (S.dims[f]) out.appendChild(barTable(labels[f], S.dims[f], S)); });
+    ['user', 'key', 'ws', 'proj', 'sess', 'item'].forEach((f) => { if (S.dims[f]) rest.appendChild(barTable(labels[f], S.dims[f], S)); });
 
     if (S.byDay.length > 1) {
       const sec = h('section', 'rp-sec'); sec.appendChild(h('h3', null, 'By day'));
@@ -136,13 +192,13 @@
       S.byDay.forEach((d) => { const b = h('i'); b.style.height = Math.max(2, Math.round(Math.max(v(d), 0) / mx * 100)) + '%'; b.title = d.name + ': ' + (useCost ? money(v(d)) : P.abbr(v(d)) + ' tokens'); chart.appendChild(b); });
       sec.appendChild(chart);
       sec.appendChild(add(h('div', 'days-ax'), h('span', null, S.first), h('span', null, 'peak ' + (useCost ? money(mx) : P.abbr(mx))), h('span', null, S.last)));
-      out.appendChild(sec);
+      rest.appendChild(sec);
     }
 
     if (S.drivers && S.drivers.length) {
       const sec = h('section', 'rp-sec'); sec.appendChild(h('h3', null, 'Top 5 cost drivers (' + S.driverLabel + ')'));
       const ol = h('ol', 'drv'); S.drivers.forEach((g) => { const li = h('li'); add(li, h('span', null, g.name), h('b', null, money(g.cost) + '  ·  ' + P.pct(g.cost / (S.total || 1)))); ol.appendChild(li); });
-      sec.appendChild(ol); out.appendChild(sec);
+      sec.appendChild(ol); rest.appendChild(sec);
     }
 
     const det = h('details', 'rp-parsed'); det.appendChild(h('summary', null, 'What we parsed, and what we assumed'));
@@ -153,9 +209,47 @@
     if (used.length) li('Columns used: ' + used.join('; ') + '.');
     S.notes.forEach(li);
     li('Everything above was computed in your browser from what you gave us. Nothing was sent anywhere.');
-    det.appendChild(ul); out.appendChild(det);
+    det.appendChild(ul); rest.appendChild(det);
 
-    $('followup').hidden = false;
+    const wrap = h('div', 'rp-lockwrap' + (lock ? ' locked' : ''));
+    const body = h('div', 'rp-lockbody'); body.appendChild(rest); wrap.appendChild(body);
+    lastGate = null;
+    if (lock) {
+      body.setAttribute('aria-hidden', 'true'); body.inert = true;
+      const gate = h('div', 'rp-gate'); const card = h('div', 'rp-gate-card');
+      card.appendChild(h('p', 'gate-lock', '🔒 Full report'));
+      card.appendChild(h('p', 'gate-h', 'Get the full report: enter your work email'));
+      const parts = [];
+      if (S.byModel.length) parts.push('model');
+      ['key', 'user', 'proj', 'ws'].forEach((f) => { if (S.dims[f]) parts.push({ key: 'key', user: 'user', proj: 'project / repo', ws: 'workspace' }[f]); });
+      if (S.byDay.length > 1) parts.push('day');
+      card.appendChild(h('p', 'gate-p', 'Breakdowns' + (parts.length ? ' by ' + parts.join(', ') : '') + (S.suggestions.length > 1 ? ', the other ' + (S.suggestions.length - 1) + ' saving suggestion' + (S.suggestions.length - 1 > 1 ? 's' : '') : '') + ', and what we parsed. It opens right here.'));
+      const f = h('form', 'lead-form inline-form gate-form'); f.noValidate = true; f.id = 'un-form';
+      const lab = h('label', 'vh', 'Work email'); lab.htmlFor = 'un-email';
+      const inp = h('input'); inp.id = 'un-email'; inp.name = 'email'; inp.type = 'email'; inp.inputMode = 'email'; inp.autocomplete = 'email'; inp.placeholder = 'you@company.com'; inp.required = true;
+      const hp = h('input', 'hp'); hp.type = 'text'; hp.name = '_honey'; hp.tabIndex = -1; hp.autocomplete = 'off'; hp.setAttribute('aria-hidden', 'true');
+      const b = h('button', 'button'); b.type = 'submit'; b.id = 'un-submit'; b.appendChild(document.createTextNode('Show full report '));
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'i'); const use = document.createElementNS('http://www.w3.org/2000/svg', 'use'); use.setAttribute('href', '#arrow'); svg.appendChild(use); b.appendChild(svg);
+      add(f, lab, inp, hp, b); card.appendChild(f);
+      const er1 = h('p', 'err un-err', 'Please enter a valid work email.'); er1.setAttribute('role', 'alert'); er1.hidden = true;
+      const er2 = h('p', 'err un-err2', 'Sorry, that did not go through. Please try again, or write to '); const ma = h('a', null, 'hello@getlake.dev'); ma.href = 'mailto:hello@getlake.dev'; er2.appendChild(ma); er2.appendChild(document.createTextNode('.')); er2.setAttribute('role', 'alert'); er2.hidden = true;
+      add(card, er1, er2);
+      const pl = h('p', 'fine');
+      pl.appendChild(document.createTextNode('We receive only the email you type, the campaign tags (UTM) and the format we detected. Your file and its contents never leave your browser. See the '));
+      const pa = h('a', null, 'privacy policy'); pa.href = '/privacy/'; pl.appendChild(pa); pl.appendChild(document.createTextNode('.'));
+      gate.appendChild(card); wrap.appendChild(gate);
+      wireUnlock(f); lastGate = f;
+    }
+    out.appendChild(wrap);
+    if (!isSample) {
+      const un = h('p', 'rp-unlocked'); un.appendChild(h('b', null, 'Full report unlocked. '));
+      un.appendChild(document.createTextNode('Want this every week, per developer and per repo? See the '));
+      const a2 = h('a', null, 'Team Spend Report, $49/month per team'); a2.href = '#pricing'; un.appendChild(a2); un.appendChild(document.createTextNode('.'));
+      un.hidden = lock; out.appendChild(un);
+    } else {
+      const sn = h('p', 'rp-sample-next', 'This is a sample. Paste your own export above to see your numbers: your headline is free, and the full report opens with your work email.');
+      out.appendChild(sn);
+    }
     out.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   }
 

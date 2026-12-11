@@ -5,9 +5,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://lakehq.goatcounter.com; font-src 'self'; connect-src https://lakehq.goatcounter.com https://formsubmit.co; form-action 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Instant AI coding spend report, in your browser · Lake</title>
-<meta name="description" content="Paste or upload your Claude Console, OpenAI, ccusage or Claude Code usage export and get an instant spend report: by model, key and day, a run-rate and concrete savings. Parsed 100% in your browser. Nothing is uploaded.">
+<meta name="description" content="Paste or upload your Claude Console, OpenAI, ccusage or Claude Code usage export and get an instant spend preview: total spend, monthly run-rate and your biggest saving. The full report opens with your work email. Parsed 100% in your browser. Nothing is uploaded.">
 <meta property="og:title" content="Instant AI coding spend report, in your browser · Lake">
-<meta property="og:description" content="Instant spend report from your usage export. Runs in your browser, nothing uploaded, no email needed.">
+<meta property="og:description" content="Instant spend preview from your usage export. Runs in your browser, nothing uploaded.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://getlake.dev/spend-audit/">
 <meta property="og:site_name" content="Lake">
@@ -45,12 +45,14 @@
 </header>
 <main id="main">
 <section class="sa container" aria-labelledby="sa-title">
-  <p class="eyebrow"><span class="small-line"></span>For engineering managers · free · no email needed</p>
+  <p class="eyebrow"><span class="small-line"></span>For engineering managers · free preview · full report with work email</p>
   <h1 id="sa-title">Paste your Claude or OpenAI usage export. <em>See where the spend goes.</em></h1>
-  <p class="sa-lede">An instant report in your browser: spend by model, key and day, a monthly run-rate, and a few concrete ways to cut it. Nothing is uploaded.</p>
+  <p class="sa-lede">An instant preview in your browser: total spend, monthly run-rate, and your biggest saving. The full breakdown by model, key, user and day opens with your work email. Nothing is uploaded.</p>
+
+  <p class="price-strip"><a href="#pricing"><b>Lake Team Spend Report: $49/month per team.</b> In build: reserve a spot, no payment now.</a></p>
 
   <div class="offer-box report-box" id="report-box">
-    <p class="offer-head">Instant spend report</p>
+    <p class="offer-head">Free instant spend preview</p>
     <noscript><p class="err">The report runs in your browser and needs JavaScript.</p></noscript>
     <label class="in-label" for="sa-input">Paste your usage export, or upload a file</label>
     <textarea id="sa-input" rows="6" spellcheck="false" autocomplete="off" placeholder="Paste CSV, JSON or text here: Anthropic Console usage/cost CSV, OpenAI usage CSV, ccusage output, Claude Code /cost, or an invoice."></textarea>
@@ -76,29 +78,37 @@
 
   <div id="report" class="report" aria-live="polite" hidden></div>
 
-  <div class="offer-box followup" id="followup" hidden>
-    <p class="offer-head">Next step</p>
-    <p class="sa-what"><b>Want this weekly for your team, with per-dev budgets?</b> Leave your email. It is planned, not built yet, so there is nothing to buy today. We email you when it exists. We do not receive your report.</p>
-    <form class="lead-form inline-form" id="fu-form" novalidate>
-      <label for="fu-email" class="vh">Work email</label>
-      <input id="fu-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com" required>
-      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
-      <button type="submit" class="button" id="fu-submit">Notify me <svg class="i"><use href="#arrow"/></svg></button>
-    </form>
-    <p class="err" id="fu-err" role="alert" hidden>Please enter a valid email, or write to <a href="mailto:hello@getlake.dev">hello@getlake.dev</a>.</p>
-    <p class="err" id="fu-err2" role="alert" hidden>Sorry, that did not go through. Please try again, or write to <a href="mailto:hello@getlake.dev">hello@getlake.dev</a>.</p>
-    <div class="done" id="fu-done" role="status" hidden><svg class="i"><use href="#check"/></svg><p><b>Thanks, noted.</b> We will only email you about this.</p></div>
-    <p class="fine"><b>Privacy:</b> we receive the email you type, the campaign tags (UTM) in the address, the page you came from, the time, and whether you ran a report. Never your usage data. The form is handled by FormSubmit (formsubmit.co). See the <a href="/privacy/">privacy policy</a>.</p>
-  </div>
+  <section class="offer-box price-box" id="pricing" aria-labelledby="price-title">
+    <p class="offer-head">Pricing</p>
+    <div class="price-row">
+      <h2 id="price-title" class="price-name">Lake Team Spend Report</h2>
+      <p class="price-amt"><b>$49</b><span>/month per team</span></p>
+    </div>
+    <p class="sa-what">Weekly per-dev, per-repo, per-model spend report plus budget alerts.</p>
+    <p class="price-status"><b>In build: reserve a spot, no payment now.</b> We charge only once it ships.</p>
+    <button type="button" class="button" id="reserve-btn" aria-expanded="false" aria-controls="rs-wrap">Reserve my spot <svg class="i"><use href="#arrow"/></svg></button>
+    <div id="rs-wrap" hidden>
+      <form class="lead-form inline-form" id="rs-form" novalidate>
+        <label for="rs-email" class="vh">Work email</label>
+        <input id="rs-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com" required>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+        <button type="submit" class="button" id="rs-submit">Reserve <svg class="i"><use href="#arrow"/></svg></button>
+      </form>
+      <p class="err" id="rs-err" role="alert" hidden>Please enter a valid work email, or write to <a href="mailto:hello@getlake.dev">hello@getlake.dev</a>.</p>
+      <p class="err" id="rs-err2" role="alert" hidden>Sorry, that did not go through. Please try again, or write to <a href="mailto:hello@getlake.dev">hello@getlake.dev</a>.</p>
+      <p class="fine"><b>Privacy:</b> we receive the email you type, the campaign tags (UTM) in the address, the page you came from and the time. Never your usage data. The form is handled by FormSubmit (formsubmit.co). See the <a href="/privacy/">privacy policy</a>.</p>
+    </div>
+    <div class="done" id="rs-done" role="status" hidden><svg class="i"><use href="#check"/></svg><p><b>You're on the list.</b> Your spot is reserved, with no payment now. We'll email you when the Team Spend Report ships.</p></div>
+  </section>
 
   <div class="offer-box audit-box">
-    <p class="offer-head">Prefer a human to look at it? Free 10-minute audit</p>
+    <p class="offer-head">Optional: prefer a human to look at it? Free 10-minute audit</p>
     <p class="sa-what">Send us a usage export from Anthropic or OpenAI, or Claude Code OpenTelemetry (OTel) data. We look at it with you and show spend per developer and per repo where your data identifies them, spend per model, and the waste patterns the data shows. Read-only: we never need your API keys, and you can redact names and repos first.</p>
     <form class="lead-form inline-form" id="lead-form" novalidate>
       <label for="sa-email" class="vh">Work email</label>
       <input id="sa-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com" required>
       <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
-      <button type="submit" class="button" id="lead-submit">Request my free audit <svg class="i"><use href="#arrow"/></svg></button>
+      <button type="submit" class="button ghost" id="lead-submit">Request my free audit <svg class="i"><use href="#arrow"/></svg></button>
     </form>
     <p class="err" id="lead-err" role="alert" hidden>Please enter a valid work email, or write to <a href="mailto:hello@getlake.dev">hello@getlake.dev</a>.</p>
     <p class="err" id="lead-err2" role="alert" hidden>Sorry, that did not go through. Please try again, or write to <a href="mailto:hello@getlake.dev">hello@getlake.dev</a>.</p>
@@ -113,7 +123,7 @@
   <p class="sa-p">Engineering managers, tech leads and CTOs of teams of about 5 to 50 developers whose Claude Code, Codex or similar tools are billed by API usage, and who cannot answer "who spent what, on which repo" from the billing page.</p>
 
   <h2 class="sa-h2">What we are and are not</h2>
-  <p class="sa-p">The instant report is a free tool that runs in your browser. The audit is a manual, one-off look at data you choose to share. Neither needs an install or a sign-up. We are checking whether a recurring per-developer and per-repo spend report with budget alerts is worth building. It is planned, at about $49 per month, and it is not available yet. There is nothing to buy today.</p>
+  <p class="sa-p">The instant report is a free tool that runs in your browser. The audit is a manual, one-off look at data you choose to share. Neither needs an install or a sign-up. The recurring per-developer, per-repo and per-model spend report with budget alerts, the Lake Team Spend Report, is in build at $49 per month per team. You can <a href="#pricing">reserve a spot</a> with no payment now.</p>
   <p class="try-fine">Lake builds approval and cost controls for Claude Code: <a href="/lake-gate/">Lake Gate</a> · <a href="/lake-meter/">Lake Meter</a> · <a href="https://github.com/getlake/lake">GitHub</a>. Not affiliated with Anthropic or OpenAI.</p>
 </section>
 </main>
